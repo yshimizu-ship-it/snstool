@@ -396,6 +396,52 @@ tr:hover td{background:rgba(79,142,247,.04)}
   #sidebar-overlay.open{display:block}
   #main{padding-top:64px}
 }
+
+/* ─── INSTAGRAM PAGE ─── */
+.ig-hashtag-pool{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.ig-tag{
+  background:rgba(79,142,247,.12);border:1px solid rgba(79,142,247,.25);
+  border-radius:99px;padding:3px 10px;font-size:.7rem;color:var(--accent);
+  cursor:pointer;transition:all .15s;user-select:none;
+}
+.ig-tag.selected{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ig-caption-out{
+  white-space:pre-wrap;font-size:.82rem;line-height:1.9;
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:16px;max-height:420px;overflow-y:auto;
+}
+
+/* ─── WEEKLY SCHEDULE ─── */
+.ws-day-row{
+  background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:12px 14px;margin-bottom:8px;
+}
+.ws-day-label{font-size:.8rem;font-weight:700;margin-bottom:6px;color:var(--accent)}
+.ws-slot{display:flex;gap:8px;align-items:center;margin-bottom:4px;font-size:.78rem;flex-wrap:wrap}
+.ws-slot-time{color:var(--muted);min-width:56px}
+.ws-slot-text{flex:1;color:var(--text);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+
+/* ─── PERFORMANCE ─── */
+.perf-row{display:flex;align-items:center;gap:10px;padding:10px 12px;
+  background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:6px;flex-wrap:wrap}
+.perf-rank-num{font-size:1rem;font-weight:700;min-width:26px;flex-shrink:0}
+.perf-plat-badge{font-size:.65rem;padding:2px 8px;border-radius:99px;flex-shrink:0;font-weight:600}
+.perf-plat-x{background:rgba(0,0,0,.4);color:#fff}
+.perf-plat-th{background:rgba(228,64,95,.15);color:#e4405f}
+.perf-plat-ig{background:rgba(225,48,108,.15);color:#e1306c}
+
+/* ─── Tシャツスケジュール連携 ─── */
+.ts-today-card{
+  background:linear-gradient(135deg,rgba(79,142,247,.07),rgba(52,211,153,.05));
+  border:1px solid rgba(79,142,247,.22);
+  border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:14px;
+}
+.ts-design-label{font-size:.7rem;color:var(--muted);margin-bottom:4px}
+.ts-design-name{font-size:.95rem;font-weight:700;color:var(--accent);margin-bottom:6px}
+.ts-link-ok{font-size:.68rem;padding:1px 8px;border-radius:99px;
+  background:rgba(52,211,153,.15);color:var(--green);border:1px solid rgba(52,211,153,.3);display:inline-block}
+.ts-link-none{font-size:.68rem;padding:1px 8px;border-radius:99px;
+  background:rgba(251,191,36,.1);color:var(--yellow);border:1px solid rgba(251,191,36,.25);display:inline-block}
 </style>
 </head>
 <body>
@@ -405,21 +451,16 @@ tr:hover td{background:rgba(79,142,247,.04)}
 <!-- ─── SIDEBAR ─── -->
 <nav id="sidebar">
   <div class="sidebar-logo">SNS自動投稿ツール<span>X / Threads / 自動生成</span></div>
-  <div class="nav-section">マーケティング</div>
+  <div class="nav-section">SNS投稿</div>
   <div class="nav-item active" onclick="showPage('x-post')"><span class="nav-icon">𝕏</span>X自動投稿</div>
   <div class="nav-item" onclick="showPage('threads')"><span class="nav-icon" style="font-size:.9rem">⊕</span>Threads投稿</div>
-  <div class="nav-item" onclick="showPage('comment-tree')"><span class="nav-icon">🌳</span>動画コメントツリー</div>
+  <div class="nav-item" onclick="showPage('instagram')"><span class="nav-icon">📸</span>Instagram生成</div>
+  <div class="nav-item" onclick="showPage('weekly-schedule')"><span class="nav-icon">📅</span>週間スケジュール</div>
+  <div class="nav-item" onclick="showPage('performance')"><span class="nav-icon">📊</span>パフォーマンス記録</div>
+  <div class="nav-section">コンテンツ制作</div>
   <div class="nav-item" onclick="showPage('dm-tool')"><span class="nav-icon">💬</span>DM営業文生成</div>
-  <div class="nav-item" onclick="showPage('note-tool')"><span class="nav-icon">📝</span>note記事量産</div>
-  <div class="nav-item" onclick="showPage('lp-gen')"><span class="nav-icon">📱</span>LINE LP生成</div>
-  <div class="nav-item" onclick="showPage('rival')"><span class="nav-icon">🔍</span>競合リサーチ</div>
-  <div class="nav-section">収益管理</div>
-  <div class="nav-item" onclick="showPage('affiliate')"><span class="nav-icon">💰</span>アフィリ収益</div>
-  <div class="nav-item" onclick="showPage('simulator')"><span class="nav-icon">📊</span>収益シミュレーター</div>
-  <div class="nav-section">成長</div>
-  <div class="nav-item" onclick="showPage('roadmap')"><span class="nav-icon">🗺️</span>副業ロードマップ</div>
-  <div class="nav-section">販売</div>
-  <div class="nav-item" onclick="showPage('ranking')"><span class="nav-icon">🏆</span>動画ランキング</div>
+  <div class="nav-section">分析・リサーチ</div>
+  <div class="nav-item" onclick="showPage('comment-tree')"><span class="nav-icon">🌳</span>動画コメントツリー</div>
   <div class="nav-section">地域情報</div>
   <div class="nav-item" onclick="showPage('osaka-weather')"><span class="nav-icon">🌤️</span>大阪天気予報</div>
 </nav>
@@ -439,7 +480,8 @@ tr:hover td{background:rgba(79,142,247,.04)}
     <div class="card">
       <div style="font-size:.85rem;font-weight:700;margin-bottom:14px">投稿設定</div>
       <div class="form-group"><label>ジャンル</label>
-        <select id="x-genre">
+        <select id="x-genre" onchange="onXGenreChange()">
+          <option>184型Tシャツ</option>
           <option>副業・マネタイズ</option><option>ノアの方舟プロジェクト</option>
           <option>ドローンショー</option><option>旅・観光</option>
           <option>ビジネス・マインド</option><option>NFT・クリプト</option>
@@ -450,7 +492,7 @@ tr:hover td{background:rgba(79,142,247,.04)}
         <select id="x-target">
           <option>20〜30代サラリーマン</option><option>主婦・パートタイム</option>
           <option>学生・Z世代</option><option>起業家・フリーランス</option>
-          <option>投資家・富裕層</option>
+          <option>投資家・富裕層</option><option>インバウンド</option>
         </select>
       </div>
       <div class="form-group"><label>投稿頻度</label>
@@ -461,6 +503,18 @@ tr:hover td{background:rgba(79,142,247,.04)}
       </div>
       <div class="form-group"><label>フック・キーワード（任意）</label>
         <input id="x-keyword" placeholder="例：月収100万、ノアの方舟、ドローン" />
+      </div>
+      <!-- Tシャツスケジュール連携カード -->
+      <div id="ts-card-x" class="ts-today-card" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div style="font-size:.78rem;font-weight:700">📅 今日のTシャツ</div>
+          <button class="btn btn-sm btn-ghost" onclick="fetchTsSchedule('x')" style="font-size:.68rem">🔄 再取得</button>
+        </div>
+        <div id="ts-display-x" class="ts-design-label">取得中...</div>
+        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+          <input id="ts-name-x" placeholder="デザイン名（手動入力可）" style="flex:1;min-width:120px;font-size:.78rem" oninput="onTsManualInput('x')"/>
+          <input id="ts-link-x" placeholder="購入URL（任意）" style="flex:1;min-width:140px;font-size:.78rem" oninput="onTsManualInput('x')"/>
+        </div>
       </div>
       <button class="btn btn-primary" style="width:100%" onclick="generateXPosts()">🚀 バズ投稿を10本生成</button>
     </div>
@@ -507,219 +561,6 @@ tr:hover td{background:rgba(79,142,247,.04)}
     <div class="calendar-grid" id="cal-body" style="margin-top:4px"></div>
   </div>
 </div>
-
-<!-- ════════════════════════════════════════
-     2. アフィリ収益
-════════════════════════════════════════ -->
-<div id="page-affiliate" class="page">
-  <div class="page-header">
-    <div class="page-title">💰 アフィリエイト収益管理</div>
-    <div class="page-sub">ASP別・案件別・月別で収益を可視化</div>
-  </div>
-  <div class="grid grid-4" style="margin-bottom:20px">
-    <div class="stat-card"><div class="stat-label">今月収益</div><div class="stat-value" id="aff-month">¥0</div><div class="stat-sub stat-up" id="aff-month-diff">―</div></div>
-    <div class="stat-card"><div class="stat-label">年間収益</div><div class="stat-value" id="aff-year">¥0</div><div class="stat-sub">累計</div></div>
-    <div class="stat-card"><div class="stat-label">目標達成率</div><div class="stat-value" id="aff-rate">0%</div><div class="stat-sub" id="aff-goal-txt">目標未設定</div></div>
-    <div class="stat-card"><div class="stat-label">案件数</div><div class="stat-value" id="aff-campaigns">0</div><div class="stat-sub">アクティブ</div></div>
-  </div>
-  <div class="grid grid-2" style="margin-bottom:20px">
-    <div class="card">
-      <div style="font-size:.85rem;font-weight:700;margin-bottom:12px">月別収益グラフ</div>
-      <canvas id="aff-monthly-chart" height="180"></canvas>
-    </div>
-    <div class="card">
-      <div style="font-size:.85rem;font-weight:700;margin-bottom:12px">ASP別収益</div>
-      <canvas id="aff-asp-chart" height="180"></canvas>
-    </div>
-  </div>
-  <div class="grid grid-2">
-    <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-        <div style="font-size:.85rem;font-weight:700">収益入力</div>
-      </div>
-      <div class="form-group"><label>ASP名</label>
-        <select id="aff-asp-sel">
-          <option>A8.net</option><option>バリューコマース</option><option>もしもアフィリエイト</option>
-          <option>afb</option><option>TGアフィリエイト</option><option>独自</option>
-        </select>
-      </div>
-      <div class="form-group"><label>案件名</label><input id="aff-campaign-name" placeholder="例：FX口座開設" /></div>
-      <div class="form-group"><label>金額（円）</label><input id="aff-amount" type="number" placeholder="10000" /></div>
-      <div class="form-group"><label>月</label><input id="aff-month-input" type="month" /></div>
-      <button class="btn btn-success" style="width:100%" onclick="addAffRevenue()">+ 追加</button>
-      <div style="margin-top:16px">
-        <label>月間目標額（円）</label>
-        <div style="display:flex;gap:8px">
-          <input id="aff-goal-input" type="number" placeholder="300000" />
-          <button class="btn btn-primary btn-sm" onclick="setAffGoal()">設定</button>
-        </div>
-        <div class="progress-wrap" style="margin-top:8px">
-          <div class="progress-fill" id="aff-progress-bar" style="width:0%;background:var(--green)"></div>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div style="font-size:.85rem;font-weight:700;margin-bottom:12px">案件リスト</div>
-      <div style="overflow-x:auto">
-        <table>
-          <thead><tr><th>ASP</th><th>案件名</th><th>月</th><th>収益</th><th></th></tr></thead>
-          <tbody id="aff-table-body"><tr><td colspan="5" style="text-align:center;color:var(--muted)">データなし</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════════
-     3. LINE LP生成
-════════════════════════════════════════ -->
-<div id="page-lp-gen" class="page">
-  <div class="page-header">
-    <div class="page-title">📱 LINE集客 LP ジェネレーター</div>
-    <div class="page-sub">入力するだけでコピペ可能なHTMLを自動生成</div>
-  </div>
-  <div class="grid grid-2">
-    <div class="card">
-      <div style="font-size:.85rem;font-weight:700;margin-bottom:14px">LP設定</div>
-      <div class="form-group"><label>メインキャッチコピー</label>
-        <input id="lp-catch" placeholder="例：月収100万円を実現した秘密を無料公開中！" />
-      </div>
-      <div class="form-group"><label>サブコピー</label>
-        <input id="lp-sub" placeholder="例：たった3ステップで始められる副業ノウハウ" />
-      </div>
-      <div class="form-group"><label>特典①</label><input id="lp-benefit1" placeholder="例：完全マニュアルPDF（非売品）" /></div>
-      <div class="form-group"><label>特典②</label><input id="lp-benefit2" placeholder="例：限定オンライン相談30分無料" /></div>
-      <div class="form-group"><label>特典③</label><input id="lp-benefit3" placeholder="例：メンバー限定チャットグループ招待" /></div>
-      <div class="form-group"><label>CTA文言</label>
-        <input id="lp-cta" placeholder="例：今すぐ無料で友だち追加する" />
-      </div>
-      <div class="form-group"><label>LINE追加URL</label>
-        <input id="lp-lineurl" placeholder="https://lin.ee/xxxxxxx" />
-      </div>
-      <div class="form-group"><label>カラーテーマ</label>
-        <select id="lp-theme">
-          <option value="green">LINE グリーン</option>
-          <option value="navy">ネイビー</option>
-          <option value="orange">オレンジ</option>
-          <option value="dark">ダーク</option>
-        </select>
-      </div>
-      <button class="btn btn-primary" style="width:100%" onclick="generateLP()">⚡ LP HTMLを生成</button>
-    </div>
-    <div>
-      <div class="card" style="margin-bottom:12px">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-          <div style="font-size:.85rem;font-weight:700">プレビュー</div>
-          <button class="btn btn-sm btn-ghost" onclick="copyLPHtml()">📋 HTMLをコピー</button>
-        </div>
-        <div id="lp-preview-area" class="lp-preview" style="min-height:100px;color:#999;font-size:.8rem;display:flex;align-items:center;justify-content:center">
-          左側を入力して「生成」を押してください
-        </div>
-      </div>
-      <div class="card">
-        <div style="font-size:.85rem;font-weight:700;margin-bottom:10px">生成されたHTML</div>
-        <textarea id="lp-html-output" style="min-height:120px;font-family:monospace;font-size:.72rem" readonly placeholder="HTMLがここに出力されます"></textarea>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════════
-     4. 副業ロードマップ
-════════════════════════════════════════ -->
-<div id="page-roadmap" class="page">
-  <div class="page-header">
-    <div class="page-title">🗺️ 副業ロードマップ作成</div>
-    <div class="page-sub">条件入力 → 最短収益化ロードマップ＋進捗チェック</div>
-  </div>
-  <div class="grid grid-2" style="margin-bottom:20px">
-    <div class="card">
-      <div style="font-size:.85rem;font-weight:700;margin-bottom:14px">プロフィール入力</div>
-      <div class="form-group"><label>1日の空き時間</label>
-        <select id="rm-time">
-          <option>30分未満</option><option>30分〜1時間</option><option>1〜2時間</option>
-          <option>2〜3時間</option><option>3時間以上</option>
-        </select>
-      </div>
-      <div class="form-group"><label>メインスキル</label>
-        <select id="rm-skill">
-          <option>ライティング・文章</option><option>SNS・発信</option><option>デザイン</option>
-          <option>プログラミング</option><option>営業・コミュニケーション</option>
-          <option>特になし・初心者</option>
-        </select>
-      </div>
-      <div class="form-group"><label>初期投資可能額</label>
-        <select id="rm-budget">
-          <option>0円（完全無料）</option><option>〜1万円</option><option>〜5万円</option>
-          <option>〜10万円</option><option>10万円以上</option>
-        </select>
-      </div>
-      <div class="form-group"><label>目標月収</label>
-        <select id="rm-goal">
-          <option>月3万円</option><option>月5万円</option><option>月10万円</option>
-          <option>月30万円</option><option>月100万円以上</option>
-        </select>
-      </div>
-      <button class="btn btn-primary" style="width:100%" onclick="generateRoadmap()">🗺️ ロードマップ生成</button>
-    </div>
-    <div class="card" id="rm-summary" style="display:none">
-      <div style="font-size:.85rem;font-weight:700;margin-bottom:10px">あなたへの推奨副業</div>
-      <div id="rm-recommend"></div>
-      <div style="margin-top:12px;font-size:.78rem;color:var(--muted)" id="rm-period-txt"></div>
-      <div class="progress-wrap" style="margin-top:8px"><div class="progress-fill" id="rm-progress" style="width:0%;background:var(--accent)"></div></div>
-      <div style="font-size:.72rem;color:var(--muted);margin-top:4px" id="rm-progress-txt">0 / 0 完了</div>
-    </div>
-  </div>
-  <div class="card">
-    <div style="font-size:.85rem;font-weight:700;margin-bottom:16px">ステップ一覧</div>
-    <div id="rm-steps"></div>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════════
-     5. note記事量産
-════════════════════════════════════════ -->
-<div id="page-note-tool" class="page">
-  <div class="page-header">
-    <div class="page-title">📝 note記事量産ツール</div>
-    <div class="page-sub">キーワードからタイトル・見出し・本文を自動生成 + 履歴保存</div>
-  </div>
-  <div class="grid grid-2" style="margin-bottom:20px">
-    <div class="card">
-      <div style="font-size:.85rem;font-weight:700;margin-bottom:14px">記事設定</div>
-      <div class="form-group"><label>メインキーワード</label>
-        <input id="note-kw" placeholder="例：副業 初心者 月5万円" />
-      </div>
-      <div class="form-group"><label>記事の目的</label>
-        <select id="note-purpose">
-          <option>情報提供・教育</option><option>有料販売（note）</option>
-          <option>LINE誘導</option><option>SNSフォロワー獲得</option>
-        </select>
-      </div>
-      <div class="form-group"><label>文体</label>
-        <select id="note-style">
-          <option>フレンドリー・口語体</option><option>丁寧・ビジネス調</option>
-          <option>熱量高め・煽り系</option>
-        </select>
-      </div>
-      <button class="btn btn-primary" style="width:100%" onclick="generateNote()">✍️ 記事を生成</button>
-    </div>
-    <div class="card">
-      <div style="font-size:.85rem;font-weight:700;margin-bottom:10px">生成履歴</div>
-      <div id="note-history-list" style="max-height:180px;overflow-y:auto">
-        <div style="color:var(--muted);font-size:.78rem;text-align:center;padding:20px">まだ生成なし</div>
-      </div>
-    </div>
-  </div>
-  <div class="card" id="note-output-card" style="display:none">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-      <div style="font-size:.85rem;font-weight:700">生成された記事</div>
-      <button class="btn btn-sm btn-ghost" onclick="copyNote()">📋 全文コピー</button>
-    </div>
-    <div id="note-output"></div>
-  </div>
-</div>
-
 <!-- ════════════════════════════════════════
      6. DM営業文
 ════════════════════════════════════════ -->
@@ -730,7 +571,15 @@ tr:hover td{background:rgba(79,142,247,.04)}
   </div>
   <div class="grid grid-2" style="margin-bottom:20px">
     <div class="card">
-      <div style="font-size:.85rem;font-weight:700;margin-bottom:14px">相手のプロフィール</div>
+      <div style="font-size:.85rem;font-weight:700;margin-bottom:14px">DM設定</div>
+      <div class="form-group"><label>ジャンル</label>
+        <select id="dm-genre" onchange="onDmGenreChange()">
+          <option value="collab">184型Tシャツ（コラボ依頼）</option>
+          <option value="buyer">184型Tシャツ（バイヤー向け）</option>
+          <option value="fan">184型Tシャツ（ファン獲得）</option>
+          <option value="custom">その他（カスタム）</option>
+        </select>
+      </div>
       <div class="form-group"><label>相手のXユーザー名</label><input id="dm-username" placeholder="@username" /></div>
       <div class="form-group"><label>自己紹介文 / 最近の投稿内容</label>
         <textarea id="dm-profile" placeholder="例：「副業で稼ぎたいけどなかなか結果が出ない」「毎日忙しくてSNSを頑張れない」などのプロフィールや投稿内容"></textarea>
@@ -763,135 +612,6 @@ tr:hover td{background:rgba(79,142,247,.04)}
     <div id="dm-tab-2" class="tab-pane"></div>
   </div>
 </div>
-
-<!-- ════════════════════════════════════════
-     7. 競合リサーチ
-════════════════════════════════════════ -->
-<div id="page-rival" class="page">
-  <div class="page-header">
-    <div class="page-title">🔍 競合リサーチ まとめアプリ</div>
-    <div class="page-sub">Xアカウントの投稿傾向・バズワードを比較分析</div>
-  </div>
-  <div class="card" style="margin-bottom:16px">
-    <div style="font-size:.85rem;font-weight:700;margin-bottom:12px">分析するアカウントを入力</div>
-    <div id="rival-inputs">
-      <div class="form-group" style="display:flex;gap:8px">
-        <input class="rival-url" placeholder="@アカウント名 または プロフィールURL" style="flex:1" />
-        <button class="btn btn-ghost btn-sm" onclick="removeRivalInput(this)">✕</button>
-      </div>
-      <div class="form-group" style="display:flex;gap:8px">
-        <input class="rival-url" placeholder="@アカウント名 または プロフィールURL" style="flex:1" />
-        <button class="btn btn-ghost btn-sm" onclick="removeRivalInput(this)">✕</button>
-      </div>
-    </div>
-    <div style="display:flex;gap:8px">
-      <button class="btn btn-ghost btn-sm" onclick="addRivalInput()">+ アカウント追加</button>
-      <button class="btn btn-primary" onclick="analyzeRivals()">🔍 分析する</button>
-    </div>
-  </div>
-  <div id="rival-result" style="display:none">
-    <div class="card" style="margin-bottom:16px">
-      <div style="font-size:.85rem;font-weight:700;margin-bottom:12px">比較テーブル</div>
-      <div style="overflow-x:auto"><table id="rival-table">
-        <thead><tr>
-          <th>アカウント</th><th>推定フォロワー</th><th>投稿頻度/週</th>
-          <th>平均エンゲージ率</th><th>バズワード TOP3</th><th>投稿カテゴリ</th>
-        </tr></thead>
-        <tbody id="rival-tbody"></tbody>
-      </table></div>
-    </div>
-    <div class="grid grid-2">
-      <div class="card">
-        <div style="font-size:.85rem;font-weight:700;margin-bottom:12px">エンゲージメント率比較</div>
-        <canvas id="rival-engage-chart" height="200"></canvas>
-      </div>
-      <div class="card">
-        <div style="font-size:.85rem;font-weight:700;margin-bottom:12px">共通バズワード</div>
-        <div id="rival-buzzwords"></div>
-        <div style="margin-top:14px;font-size:.85rem;font-weight:700;margin-bottom:8px">投稿戦略アドバイス</div>
-        <div id="rival-advice" style="font-size:.78rem;line-height:1.7;color:var(--muted)"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════════
-     8. 収益シミュレーター
-════════════════════════════════════════ -->
-<div id="page-simulator" class="page">
-  <div class="page-header">
-    <div class="page-title">📊 副業収益シミュレーター</div>
-    <div class="page-sub">パラメータをスライドするだけでリアルタイム試算</div>
-  </div>
-  <div class="grid grid-2" style="margin-bottom:20px">
-    <div class="card">
-      <div style="font-size:.85rem;font-weight:700;margin-bottom:16px">パラメータ設定</div>
-      <div class="form-group">
-        <label>月間アクセス数: <strong id="sim-access-val">1,000</strong>人</label>
-        <input type="range" id="sim-access" min="100" max="100000" step="100" value="1000" oninput="updateSim()" style="padding:0;background:transparent;border:none" />
-      </div>
-      <div class="form-group">
-        <label>成約率: <strong id="sim-conv-val">3</strong>%</label>
-        <input type="range" id="sim-conv" min="0.1" max="20" step="0.1" value="3" oninput="updateSim()" style="padding:0;background:transparent;border:none" />
-      </div>
-      <div class="form-group">
-        <label>単価: <strong id="sim-price-val">¥10,000</strong></label>
-        <input type="range" id="sim-price" min="100" max="500000" step="100" value="10000" oninput="updateSim()" style="padding:0;background:transparent;border:none" />
-      </div>
-      <div class="form-group">
-        <label>月間コスト: <strong id="sim-cost-val">¥5,000</strong></label>
-        <input type="range" id="sim-cost" min="0" max="100000" step="500" value="5000" oninput="updateSim()" style="padding:0;background:transparent;border:none" />
-      </div>
-      <div class="form-group">
-        <label>アクセス月次成長率: <strong id="sim-growth-val">10</strong>%</label>
-        <input type="range" id="sim-growth" min="0" max="100" step="1" value="10" oninput="updateSim()" style="padding:0;background:transparent;border:none" />
-      </div>
-      <div class="form-group">
-        <label>目標月収: <strong id="sim-target-val">¥300,000</strong></label>
-        <input type="range" id="sim-target" min="10000" max="10000000" step="10000" value="300000" oninput="updateSim()" style="padding:0;background:transparent;border:none" />
-      </div>
-    </div>
-    <div>
-      <div class="grid grid-2" style="margin-bottom:12px">
-        <div class="stat-card"><div class="stat-label">今月の純利益</div><div class="stat-value stat-up" id="sim-monthly">¥0</div></div>
-        <div class="stat-card"><div class="stat-label">年間収益（予測）</div><div class="stat-value" id="sim-annual">¥0</div></div>
-        <div class="stat-card"><div class="stat-label">月間成約数</div><div class="stat-value" id="sim-contracts">0件</div></div>
-        <div class="stat-card"><div class="stat-label">目標達成まで</div><div class="stat-value" id="sim-reach">―</div></div>
-      </div>
-      <div class="card">
-        <div style="font-size:.82rem;font-weight:600;margin-bottom:8px">12ヶ月収益予測</div>
-        <canvas id="sim-chart" height="160"></canvas>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════════
-     9. 動画ランキング
-════════════════════════════════════════ -->
-<div id="page-ranking" class="page">
-  <div class="page-header">
-    <div class="page-title">🏆 動画ランキング（週次TOP10）</div>
-    <div class="page-sub">ドローンショーQR動画・説明アニメ広告・ツアー申込動画を再生数で毎週更新</div>
-  </div>
-  <div class="grid grid-3" style="margin-bottom:16px">
-    <div class="stat-card"><div class="stat-label">総再生回数</div><div class="stat-value stat-up" id="rank-total-views">0</div></div>
-    <div class="stat-card"><div class="stat-label">今週の更新</div><div id="rank-update-date" class="stat-value" style="font-size:1rem">―</div></div>
-    <div class="stat-card"><div class="stat-label">1位の動画</div><div class="stat-value" id="rank-top-title" style="font-size:.85rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">―</div></div>
-  </div>
-  <div class="card" style="margin-bottom:16px">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-      <div style="font-size:.85rem;font-weight:700">今週のTOP 10</div>
-      <button class="btn btn-sm btn-primary" onclick="openAddVideoModal()">+ 動画を追加</button>
-    </div>
-    <div id="rank-list"></div>
-  </div>
-  <div class="card">
-    <div style="font-size:.85rem;font-weight:700;margin-bottom:12px">再生回数推移（週次）</div>
-    <canvas id="rank-chart" height="160"></canvas>
-  </div>
-</div>
-
 <!-- ════════════════════════════════════════
      THREADS 自動投稿
 ════════════════════════════════════════ -->
@@ -904,7 +624,8 @@ tr:hover td{background:rgba(79,142,247,.04)}
     <div class="card">
       <div style="font-size:.85rem;font-weight:700;margin-bottom:14px">投稿設定</div>
       <div class="form-group"><label>ジャンル</label>
-        <select id="th-genre">
+        <select id="th-genre" onchange="onThGenreChange()">
+          <option>184型Tシャツ</option>
           <option>副業・マネタイズ</option><option>ノアの方舟プロジェクト</option>
           <option>ドローンショー</option><option>ライフスタイル</option>
           <option>ビジネス・マインド</option>
@@ -935,6 +656,17 @@ tr:hover td{background:rgba(79,142,247,.04)}
           <option value="3">3個</option>
           <option value="5">5個</option>
         </select>
+      </div>
+      <div id="ts-card-th" class="ts-today-card" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div style="font-size:.78rem;font-weight:700">📅 今日のTシャツ</div>
+          <button class="btn btn-sm btn-ghost" onclick="fetchTsSchedule('th')" style="font-size:.68rem">🔄 再取得</button>
+        </div>
+        <div id="ts-display-th" class="ts-design-label">取得中...</div>
+        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+          <input id="ts-name-th" placeholder="デザイン名（手動入力可）" style="flex:1;min-width:120px;font-size:.78rem" oninput="onTsManualInput('th')"/>
+          <input id="ts-link-th" placeholder="購入URL（任意）" style="flex:1;min-width:140px;font-size:.78rem" oninput="onTsManualInput('th')"/>
+        </div>
       </div>
       <button class="btn btn-primary" style="width:100%;background:linear-gradient(135deg,#833ab4,#e1306c)" onclick="generateThreads()">⊕ Threads投稿を5本生成</button>
     </div>
@@ -1146,6 +878,211 @@ tr:hover td{background:rgba(79,142,247,.04)}
   </div>
 </div>
 
+<!-- ════════════════════════════════════════
+     Instagram投稿文生成
+════════════════════════════════════════ -->
+<div id="page-instagram" class="page">
+  <div class="page-header">
+    <div class="page-title">📸 Instagram投稿文生成</div>
+    <div class="page-sub">パンチライン冒頭・絵文字多め・ハッシュタグ最大30個</div>
+  </div>
+  <div class="grid grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div style="font-size:.85rem;font-weight:700;margin-bottom:14px">投稿設定</div>
+      <div class="form-group"><label>ジャンル</label>
+        <select id="ig-genre" onchange="igInit()">
+          <option>184型Tシャツ</option>
+          <option>スイバー（水上タクシー）</option>
+          <option>ドローンショー</option>
+          <option>旅・観光</option>
+          <option>ノアの方舟プロジェクト</option>
+          <option>副業・マネタイズ</option>
+        </select>
+      </div>
+      <div class="form-group"><label>投稿タイプ</label>
+        <select id="ig-type">
+          <option value="feed">フィード投稿（写真・カルーセル）</option>
+          <option value="reel">リール（縦型動画）</option>
+          <option value="story">ストーリーズ</option>
+        </select>
+      </div>
+      <div class="form-group"><label>トーン</label>
+        <select id="ig-tone">
+          <option value="casual">カジュアル（親しみやすい）</option>
+          <option value="luxury">上質・こだわり系</option>
+          <option value="info">情報提供型</option>
+          <option value="engage">エンゲージ重視（問いかけ）</option>
+        </select>
+      </div>
+      <div class="form-group"><label>ハッシュタグ数</label>
+        <select id="ig-hashtag-count">
+          <option value="10">10個（最小限）</option>
+          <option value="20">20個（バランス）</option>
+          <option value="30" selected>30個（最大・拡散重視）</option>
+        </select>
+      </div>
+      <div class="form-group"><label>追加キーワード（任意）</label>
+        <input id="ig-extra-kw" placeholder="例：大阪万博、夏コーデ" />
+      </div>
+      <div id="ts-card-ig" class="ts-today-card" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div style="font-size:.78rem;font-weight:700">📅 今日のTシャツ</div>
+          <button class="btn btn-sm btn-ghost" onclick="fetchTsSchedule('ig')" style="font-size:.68rem">🔄 再取得</button>
+        </div>
+        <div id="ts-display-ig" class="ts-design-label">取得中...</div>
+        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+          <input id="ts-name-ig" placeholder="デザイン名（手動入力可）" style="flex:1;min-width:120px;font-size:.78rem" oninput="onTsManualInput('ig')"/>
+          <input id="ts-link-ig" placeholder="購入URL（任意）" style="flex:1;min-width:140px;font-size:.78rem" oninput="onTsManualInput('ig')"/>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="igGenerate()">📸 Instagram投稿文を生成</button>
+    </div>
+    <div class="card" id="ig-output-card" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div style="font-size:.85rem;font-weight:700">生成されたキャプション</div>
+        <button class="btn btn-sm btn-ghost" onclick="igCopy()">📋 コピー</button>
+      </div>
+      <div class="ig-caption-out" id="ig-caption-out"></div>
+      <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-ghost" onclick="igGenerate()">🔄 再生成</button>
+        <button class="btn btn-sm" style="background:rgba(225,48,108,.15);color:#e1306c;border:none;cursor:pointer;padding:6px 14px;font-size:.75rem;font-weight:600;border-radius:6px;font-family:inherit" onclick="igSaveToHistory()">💾 履歴に保存</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="font-size:.85rem;font-weight:700;margin-bottom:10px">ハッシュタグプール <span style="font-size:.72rem;color:var(--muted)">（タップで選択・解除）</span></div>
+    <div class="ig-hashtag-pool" id="ig-tag-pool"></div>
+    <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+      <input id="ig-custom-tag" placeholder="#カスタムタグを追加" style="flex:1" onkeydown="if(event.key==='Enter')igAddCustomTag()" />
+      <button class="btn btn-sm btn-ghost" onclick="igAddCustomTag()">追加</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     週間スケジュール一括生成
+════════════════════════════════════════ -->
+<div id="page-weekly-schedule" class="page">
+  <div class="page-header">
+    <div class="page-title">📅 週間投稿スケジュール一括生成</div>
+    <div class="page-sub">7日分の投稿をまとめて生成・X/Threads予約に一括追加</div>
+  </div>
+  <div class="grid grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div style="font-size:.85rem;font-weight:700;margin-bottom:14px">スケジュール設定</div>
+      <div class="form-group"><label>開始日</label>
+        <input type="date" id="ws-start-date" />
+      </div>
+      <div class="form-group"><label>ジャンル</label>
+        <select id="ws-genre">
+          <option>184型Tシャツ</option>
+          <option>スイバー（水上タクシー）</option>
+          <option>ドローンショー</option>
+          <option>旅・観光</option>
+          <option>副業・マネタイズ</option>
+        </select>
+      </div>
+      <div class="form-group"><label>1日の投稿回数</label>
+        <select id="ws-posts-per-day">
+          <option value="1">1回/日（推奨）</option>
+          <option value="2">2回/日</option>
+          <option value="3">3回/日</option>
+        </select>
+      </div>
+      <div class="form-group"><label>投稿時間帯</label>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">
+          <label style="display:flex;align-items:center;gap:5px;font-size:.78rem;color:var(--text)"><input type="checkbox" id="ws-time-morning" checked style="width:auto"> 朝 7:00</label>
+          <label style="display:flex;align-items:center;gap:5px;font-size:.78rem;color:var(--text)"><input type="checkbox" id="ws-time-noon" style="width:auto"> 昼 12:00</label>
+          <label style="display:flex;align-items:center;gap:5px;font-size:.78rem;color:var(--text)"><input type="checkbox" id="ws-time-evening" checked style="width:auto"> 夜 19:00</label>
+          <label style="display:flex;align-items:center;gap:5px;font-size:.78rem;color:var(--text)"><input type="checkbox" id="ws-time-night" style="width:auto"> 深夜 22:00</label>
+        </div>
+      </div>
+      <div class="form-group"><label>投稿先プラットフォーム</label>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">
+          <label style="display:flex;align-items:center;gap:5px;font-size:.78rem;color:var(--text)"><input type="checkbox" id="ws-plat-x" checked style="width:auto"> 𝕏 X</label>
+          <label style="display:flex;align-items:center;gap:5px;font-size:.78rem;color:var(--text)"><input type="checkbox" id="ws-plat-th" style="width:auto"> ⊕ Threads</label>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="wsGenerate()">📅 7日分のスケジュールを生成</button>
+    </div>
+    <div class="card">
+      <div style="font-size:.85rem;font-weight:700;margin-bottom:10px">プレビュー</div>
+      <div id="ws-preview" style="color:var(--muted);font-size:.78rem;text-align:center;padding:24px">左側を設定して「生成」を押してください</div>
+    </div>
+  </div>
+  <div class="card" id="ws-result-card" style="display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+      <div style="font-size:.85rem;font-weight:700">生成されたスケジュール <span id="ws-count-badge" class="badge badge-green"></span></div>
+      <button class="btn btn-success" onclick="wsCommitAll()">✅ 全件を予約に追加</button>
+    </div>
+    <div id="ws-result-list"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     パフォーマンス記録
+════════════════════════════════════════ -->
+<div id="page-performance" class="page">
+  <div class="page-header">
+    <div class="page-title">📊 投稿パフォーマンス記録</div>
+    <div class="page-sub">いいね・RT・コメント・リーチを蓄積して最適な投稿を発見</div>
+  </div>
+  <div class="grid grid-4" style="margin-bottom:20px">
+    <div class="stat-card"><div class="stat-label">記録件数</div><div class="stat-value" id="perf-total">0</div><div class="stat-sub">投稿</div></div>
+    <div class="stat-card"><div class="stat-label">平均いいね</div><div class="stat-value" id="perf-avg-likes">0</div><div class="stat-sub">per post</div></div>
+    <div class="stat-card"><div class="stat-label">最高エンゲージ</div><div class="stat-value" id="perf-best-eng">0</div><div class="stat-sub">likes+RT+コメ</div></div>
+    <div class="stat-card"><div class="stat-label">ベストPF</div><div class="stat-value" id="perf-best-plat" style="font-size:1.1rem">—</div><div class="stat-sub">高エンゲージ率</div></div>
+  </div>
+  <div class="grid grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div style="font-size:.85rem;font-weight:700">パフォーマンスを記録</div>
+        <button class="btn btn-sm btn-ghost" onclick="window.open('https://analytics.twitter.com','_blank')">📊 X Analytics</button>
+      </div>
+      <div class="form-group"><label>📌 投稿から選択（任意）</label>
+        <select id="perf-post-sel" onchange="loadPerfFromPost(this.value)">
+          <option value="">── 予約・保存済み投稿から選択 ──</option>
+        </select>
+      </div>
+      <div class="form-group"><label>プラットフォーム</label>
+        <select id="perf-platform">
+          <option value="X">𝕏 X (Twitter)</option>
+          <option value="Threads">⊕ Threads</option>
+          <option value="Instagram">📸 Instagram</option>
+        </select>
+      </div>
+      <div class="form-group"><label>投稿日</label><input type="date" id="perf-date" /></div>
+      <div class="form-group"><label>投稿内容（メモ）</label>
+        <textarea id="perf-text" placeholder="投稿の冒頭文やメモ" style="min-height:60px"></textarea>
+      </div>
+      <div class="grid grid-2" style="gap:10px">
+        <div class="form-group" style="margin-bottom:0"><label>❤️ いいね</label><input type="number" id="perf-likes" placeholder="0" min="0" /></div>
+        <div class="form-group" style="margin-bottom:0"><label>🔁 RT/シェア</label><input type="number" id="perf-rt" placeholder="0" min="0" /></div>
+        <div class="form-group" style="margin-bottom:0"><label>💬 コメント</label><input type="number" id="perf-comments" placeholder="0" min="0" /></div>
+        <div class="form-group" style="margin-bottom:0"><label>👁️ リーチ</label><input type="number" id="perf-reach" placeholder="0" min="0" /></div>
+      </div>
+      <button class="btn btn-success" style="width:100%;margin-top:14px" onclick="perfAdd()">+ 記録を追加</button>
+    </div>
+    <div class="card">
+      <div style="font-size:.85rem;font-weight:700;margin-bottom:12px">エンゲージメント推移</div>
+      <canvas id="perf-chart" height="200"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+      <div style="font-size:.85rem;font-weight:700">投稿ランキング（エンゲージメント順）</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-ghost" onclick="perfFilter('all',this)" style="font-size:.7rem">全て</button>
+        <button class="btn btn-sm btn-ghost" onclick="perfFilter('X',this)" style="font-size:.7rem">X</button>
+        <button class="btn btn-sm btn-ghost" onclick="perfFilter('Threads',this)" style="font-size:.7rem">Threads</button>
+        <button class="btn btn-sm btn-ghost" onclick="perfFilter('Instagram',this)" style="font-size:.7rem">Instagram</button>
+      </div>
+    </div>
+    <div id="perf-ranking-list">
+      <div style="color:var(--muted);font-size:.78rem;text-align:center;padding:24px">まだ記録がありません</div>
+    </div>
+  </div>
+</div>
 </div><!-- /main -->
 
 <!-- ─── ADD VIDEO MODAL ─── -->
@@ -1186,14 +1123,14 @@ function showPage(id){
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   document.getElementById('page-'+id).classList.add('active');
   event.currentTarget.classList.add('active');
-  if(id==='affiliate') initAffCharts();
-  if(id==='simulator') { initSimChart(); updateSim(); }
-  if(id==='ranking') initRankingChart();
   if(id==='osaka-weather') wxInit();
 }
 // ── ワンクリック投稿 ──
 function postToX(text){
   window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text),'_blank');
+}
+function sendToBuffer(text){
+  window.open('https://buffer.com/add?text='+encodeURIComponent(text),'_blank');
 }
 function postToThreads(text){
   window.open('https://www.threads.net/intent/post?text='+encodeURIComponent(text),'_blank');
@@ -1302,6 +1239,18 @@ const buzzTemplates={
     `都市の渋滞問題、本気で解決します。\n\n陸の道が混んでいるなら——\n\n水の道を使えばいい。\n\nそれがスイバーのシンプルな答えです🌊\n\n{target}の街にも展開予定。\n開始通知を受け取るには→プロフのリンク`,
     `スイバーを体験した子どもたちが言いました。\n\n「また乗りたい！」\n「魚が見えた！」\n「ノアの方舟みたい！」\n\n水上移動は、体験であり教育であり冒険です。\n\n家族で乗れるプランも準備中🛥️✨`,
     `【限定公開】スイバー×{kw}のビジネスモデルを解説します。\n\n水上交通×観光×副業収益化——\n\nこの3つが揃うと、普通の副業では出せない数字が見えてきます。\n\n詳細は今夜21時にスペースで話します🎙️\n\nフォロー＆通知ONを忘れずに🔔`
+  ],
+  '184型Tシャツ':[
+    `万博船に乗ったあの日が、まだ続いている気がする。⛵\n\n「184型Tシャツ」\n\n着るたびに蘇る、大阪万博の記憶。\n万博来場者・大阪府民・{target}に届けたい一枚。\nプロフリンクから→ RT拡散で感謝します🙏`,
+    `「あのTシャツ、どこで買ったの？」\n必ず聞かれる——それが184型です。👕\n\n万博船をモチーフにした唯一無二のデザイン。\n\n{target}の皆さん、ぜひ着てみてください。\nプロフのリンクから🔗`,
+    `万博の記念に、何を買いましたか？🤔\n\n写真は色あせる。チケットは引き出しの奥へ。\nでも服は、毎日着られる。\n\n「184型Tシャツ」\n{target}に刺さる一枚。\nプロフから今すぐチェック↓`,
+    `白派 or 黒派？どっちを選ぶ？⬜⬛\n\nコメントで教えてください👇\n\n「184型Tシャツ」は万博船に乗った体験を\n日常に刻む唯一のアパレルです。\nプロフリンクから🛒`,
+    `{target}に聞きます。\n記念品で一番使えるのは何だと思いますか？\n\n答え：毎日着られる服です。\n\n「184型Tシャツ」万博船モチーフ⛵\nRT&保存で着こなし術をプレゼント🎁`,
+    `大阪万博、行けなかった方へ。🙏\n\n万博船「184型」をモチーフにしたTシャツがあります。\n\n着るだけで万博の空気を纏えます。\n{target}の方にこそ届けたい。\nプロフから↓`,
+    `インバウンドの方に人気の日本土産があります🇯🇵\n\n「184型Tシャツ」\n大阪万博・万博船をモチーフにしたシンプルデザイン。\n\nMade with Osaka spirit💙\n{target}の皆さん、RTで広めてください！`,
+    `万博船に乗った人だけが知っている感動がある。⛵\n\nその体験を「着る」という形で残せます。\n\n「184型Tシャツ」\n\nシンプルだから毎日着られる。\n{target}の方、プロフからチェックを🙌`,
+    `プレゼントに迷ったら、これです。🎁\n\n「184型Tシャツ」万博船モチーフ⛵\n\n万博来場者・大阪が好きな{target}への\n最高のギフトになります。\nプロフリンクから→`,
+    `【184型Tシャツ】万博船の記憶を、纏う。👕\n\n万博船をモチーフにした唯一無二のデザイン。\n{target}の方に毎日着てほしい一枚。\n詳細はプロフリンクから🔗`
   ]
 };
 
@@ -1316,8 +1265,21 @@ function generateXPosts(){
   const genre=document.getElementById('x-genre').value;
   const target=document.getElementById('x-target').value;
   const kw=document.getElementById('x-keyword').value||genre;
-  const templates=buzzTemplates[genre]||buzzTemplates['副業・マネタイズ'];
-  xGeneratedPosts=templates.slice(0,10).map(t=>t.replace(/\{kw\}/g,kw).replace(/\{target\}/g,target));
+  let templates;
+  // 184型Tシャツ×デザイン専用テンプレート
+  if(genre==='184型Tシャツ' && tsCurrentDesign.name){
+    const key=resolveDesignKey(tsCurrentDesign.name);
+    if(key && tshirtDesignTemplates[key]){
+      templates=tshirtDesignTemplates[key].x.map(t=>
+        applyTsVars(t,tsCurrentDesign.name,tsCurrentDesign.link).replace(/\{target\}/g,target)
+      );
+    }
+  }
+  if(!templates){
+    templates=( buzzTemplates[genre]||buzzTemplates['副業・マネタイズ'] )
+      .slice(0,10).map(t=>t.replace(/\{kw\}/g,kw).replace(/\{target\}/g,target));
+  }
+  xGeneratedPosts=templates;
   xSwiperIdx=0;
   renderXSwiper();
   toast('バズ投稿10本を生成しました！');
@@ -1343,6 +1305,7 @@ function renderXSwiper(){
         <div class="swipe-card-actions">
           <button class="btn btn-sm btn-ghost" onclick="copyText(xGeneratedPosts[${i}])">📋 コピー</button>
           <button class="btn btn-sm" style="background:rgba(52,211,153,.15);color:var(--green);border:none;cursor:pointer;padding:6px 14px;font-size:.75rem;font-weight:600;border-radius:6px;font-family:inherit" onclick="openCalModal(${i})">📅 予約</button>
+          <button class="btn btn-sm" style="background:#f59e0b;color:#fff;border:none;cursor:pointer;padding:6px 14px;font-size:.75rem;font-weight:600;border-radius:6px;font-family:inherit" onclick="sendToBuffer(xGeneratedPosts[${i}])">⬛ Buffer</button>
           <button class="btn btn-sm" style="background:#000;color:#fff;border:none;cursor:pointer;padding:6px 14px;font-size:.75rem;font-weight:600;border-radius:6px;font-family:inherit" onclick="postToX(xGeneratedPosts[${i}])">𝕏 投稿</button>
           <button class="btn btn-sm" style="background:rgba(79,142,247,.15);color:var(--accent);border:none;cursor:pointer;padding:6px 14px;font-size:.75rem;font-weight:600;border-radius:6px;font-family:inherit" onclick="savePost('X',${i},xGeneratedPosts[${i}])">💾 保存</button>
         </div>
@@ -1443,519 +1406,6 @@ renderReserved();
 // ══════════════════════════════════════════
 // 2. AFFILIATE
 // ══════════════════════════════════════════
-let affData=JSON.parse(localStorage.getItem('affData')||'[]');
-let affGoal=parseInt(localStorage.getItem('affGoal')||'0');
-let affMonthlyChart=null,affAspChart=null;
-
-function addAffRevenue(){
-  const asp=document.getElementById('aff-asp-sel').value;
-  const name=document.getElementById('aff-campaign-name').value;
-  const amount=parseInt(document.getElementById('aff-amount').value||0);
-  const month=document.getElementById('aff-month-input').value;
-  if(!name||!amount||!month){toast('全項目を入力してください','var(--red)');return}
-  affData.push({asp,name,amount,month,id:Date.now()});
-  localStorage.setItem('affData',JSON.stringify(affData));
-  updateAffStats();renderAffTable();initAffCharts();
-  document.getElementById('aff-campaign-name').value='';
-  document.getElementById('aff-amount').value='';
-  toast('収益を追加しました！');
-}
-function setAffGoal(){
-  affGoal=parseInt(document.getElementById('aff-goal-input').value||0);
-  localStorage.setItem('affGoal',affGoal);
-  updateAffStats();toast('目標を設定しました！');
-}
-function deleteAff(id){
-  affData=affData.filter(d=>d.id!==id);
-  localStorage.setItem('affData',JSON.stringify(affData));
-  updateAffStats();renderAffTable();initAffCharts();
-}
-function updateAffStats(){
-  const now=new Date();
-  const curMonth=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-  const monthTotal=affData.filter(d=>d.month===curMonth).reduce((s,d)=>s+d.amount,0);
-  const yearTotal=affData.filter(d=>d.month&&d.month.startsWith(String(now.getFullYear()))).reduce((s,d)=>s+d.amount,0);
-  const campaigns=new Set(affData.map(d=>d.name)).size;
-  document.getElementById('aff-month').textContent=fmtYen(monthTotal);
-  document.getElementById('aff-year').textContent=fmtYen(yearTotal);
-  document.getElementById('aff-campaigns').textContent=campaigns;
-  if(affGoal>0){
-    const rate=Math.min(100,Math.round(monthTotal/affGoal*100));
-    document.getElementById('aff-rate').textContent=rate+'%';
-    document.getElementById('aff-goal-txt').textContent='目標: '+fmtYen(affGoal);
-    document.getElementById('aff-progress-bar').style.width=rate+'%';
-  }
-}
-function renderAffTable(){
-  const tb=document.getElementById('aff-table-body');
-  if(!affData.length){tb.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--muted)">データなし</td></tr>';return}
-  tb.innerHTML=affData.slice().reverse().map(d=>`
-    <tr><td><span class="badge badge-blue">${d.asp}</span></td><td>${d.name}</td><td>${d.month}</td>
-    <td style="color:var(--green);font-weight:600">${fmtYen(d.amount)}</td>
-    <td><button class="btn btn-danger btn-sm" onclick="deleteAff(${d.id})">削除</button></td></tr>
-  `).join('');
-}
-function initAffCharts(){
-  // Monthly
-  const months=[];const now=new Date();
-  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`)}
-  const monthlyData=months.map(m=>affData.filter(d=>d.month===m).reduce((s,d)=>s+d.amount,0));
-  const ctx1=document.getElementById('aff-monthly-chart').getContext('2d');
-  if(affMonthlyChart)affMonthlyChart.destroy();
-  affMonthlyChart=new Chart(ctx1,{type:'bar',data:{labels:months.map(m=>m.slice(5)+'月'),datasets:[{label:'収益',data:monthlyData,backgroundColor:'rgba(79,142,247,.6)',borderColor:'var(--accent)',borderWidth:1,borderRadius:4}]},options:{plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'var(--muted)',font:{size:10}}},y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'var(--muted)',font:{size:10},callback:v=>'¥'+v.toLocaleString()}}}}});
-  // ASP
-  const aspMap={};affData.forEach(d=>{aspMap[d.asp]=(aspMap[d.asp]||0)+d.amount});
-  const ctx2=document.getElementById('aff-asp-chart').getContext('2d');
-  if(affAspChart)affAspChart.destroy();
-  const colors=['rgba(79,142,247,.7)','rgba(52,211,153,.7)','rgba(167,139,250,.7)','rgba(251,191,36,.7)','rgba(248,113,113,.7)','rgba(45,212,191,.7)'];
-  affAspChart=new Chart(ctx2,{type:'doughnut',data:{labels:Object.keys(aspMap),datasets:[{data:Object.values(aspMap),backgroundColor:colors,borderWidth:0}]},options:{plugins:{legend:{position:'right',labels:{color:'var(--muted)',font:{size:10},boxWidth:10}}},cutout:'60%'}});
-}
-updateAffStats();renderAffTable();
-
-// ══════════════════════════════════════════
-// 3. LINE LP GENERATOR
-// ══════════════════════════════════════════
-const lpThemes={
-  green:{primary:'#06C755',secondary:'#059f43',bg:'#f0fff4',text:'#1a3c2a'},
-  navy:{primary:'#1a3a6b',secondary:'#2563eb',bg:'#eff6ff',text:'#1e3a5f'},
-  orange:{primary:'#ea580c',secondary:'#f97316',bg:'#fff7ed',text:'#431407'},
-  dark:{primary:'#6366f1',secondary:'#8b5cf6',bg:'#0f172a',text:'#e2e8f0'}
-};
-function generateLP(){
-  const catch_=document.getElementById('lp-catch').value||'LINE登録で特典プレゼント中！';
-  const sub=document.getElementById('lp-sub').value||'今すぐ登録して特典を受け取ってください';
-  const b1=document.getElementById('lp-benefit1').value||'特典①';
-  const b2=document.getElementById('lp-benefit2').value||'特典②';
-  const b3=document.getElementById('lp-benefit3').value||'特典③';
-  const cta=document.getElementById('lp-cta').value||'今すぐ無料で友だち追加する';
-  const lineurl=document.getElementById('lp-lineurl').value||'#';
-  const theme=lpThemes[document.getElementById('lp-theme').value];
-  const html=`<!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>LINE登録ページ</title>
-<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Hiragino Kaku Gothic ProN',sans-serif;background:${theme.bg};color:${theme.text};line-height:1.7}.wrap{max-width:480px;margin:0 auto;padding:20px}.hero{background:${theme.primary};color:#fff;padding:40px 20px;text-align:center;border-radius:16px 16px 0 0}.hero h1{font-size:1.4rem;font-weight:900;line-height:1.4;margin-bottom:12px}.hero p{font-size:.9rem;opacity:.9}.benefits{background:#fff;padding:24px 20px;border-left:4px solid ${theme.primary}}.benefits h2{font-size:1rem;font-weight:700;margin-bottom:14px;color:${theme.primary}}.benefit-item{display:flex;gap:10px;margin-bottom:10px;font-size:.88rem}.benefit-icon{color:${theme.primary};font-weight:900;min-width:20px}.cta{padding:20px;text-align:center;background:${theme.bg}}.cta-btn{display:block;background:${theme.primary};color:#fff;text-decoration:none;padding:16px;border-radius:99px;font-size:1rem;font-weight:700;margin-bottom:8px;box-shadow:0 4px 12px rgba(0,0,0,.2)}.note{font-size:.72rem;color:#999}</style></head>
-<body><div class="wrap">
-<div class="hero"><h1>${catch_}</h1><p>${sub}</p></div>
-<div class="benefits"><h2>🎁 登録特典</h2>
-<div class="benefit-item"><span class="benefit-icon">①</span>${b1}</div>
-<div class="benefit-item"><span class="benefit-icon">②</span>${b2}</div>
-<div class="benefit-item"><span class="benefit-icon">③</span>${b3}</div></div>
-<div class="cta"><a href="${lineurl}" class="cta-btn">🟢 ${cta}</a><p class="note">登録は無料です。いつでも解除できます。</p></div>
-</div></body></html>`;
-  document.getElementById('lp-html-output').value=html;
-  const preview=document.getElementById('lp-preview-area');
-  preview.innerHTML=html.replace(/<script[\s\S]*?<\/script>/gi,'');
-  preview.style.display='block';
-  toast('LP HTMLを生成しました！');
-}
-function copyLPHtml(){
-  const html=document.getElementById('lp-html-output').value;
-  if(!html){toast('先にLPを生成してください','var(--red)');return}
-  copyText(html);
-}
-
-// ══════════════════════════════════════════
-// 4. ROADMAP
-// ══════════════════════════════════════════
-const roadmaps={
-  'ライティング・文章':{title:'Webライター→コンテンツ販売',period:'2〜3ヶ月',steps:[
-    {t:'クラウドソーシング登録',d:'ランサーズ・クラウドワークスに登録。プロフィールを充実させる'},
-    {t:'最初の5件を受注する',d:'低単価でも実績作り優先。コンペに積極参加'},
-    {t:'ポートフォリオを作る',d:'noteに記事を投稿してURLで実績アピール'},
-    {t:'単価交渉・直接契約へ',d:'継続クライアントと直接交渉で文字単価1円以上を目指す'},
-    {t:'noteで有料記事販売',d:'蓄積したノウハウをnoteで1,000〜5,000円で販売開始'},
-    {t:'LINE集客→コンサル化',d:'ライティングコンサルで月10万円モデルへ'}
-  ]},
-  'SNS・発信':{title:'SNS運用代行→インフルエンサー戦略',period:'3〜6ヶ月',steps:[
-    {t:'自分のXアカウントを育てる',d:'ターゲットジャンルで毎日3投稿。フォロワー1000人を目標'},
-    {t:'SNS運用代行を受注',d:'中小企業や個人事業主のSNS運用を月3〜5万円で請け負う'},
-    {t:'実績をもとに単価UP',d:'成果（フォロワー増加・エンゲージ率）を数値化して交渉'},
-    {t:'独自コンテンツ販売',d:'SNS攻略note・テンプレート・コンサルを販売'},
-    {t:'コミュニティ運営',d:'サロン・Discordで月額課金モデルへ展開'},
-    {t:'法人向け提案へスケール',d:'マーケ会社との提携や法人直接営業で単価10万以上へ'}
-  ]},
-  '特になし・初心者':{title:'ポイ活→アフィリエイト入門コース',period:'1〜2ヶ月',steps:[
-    {t:'ポイントサイトで基礎固め',d:'ハピタス・モッピー登録。月3,000〜5,000円の副収入を体験'},
-    {t:'アフィリエイトASP登録',d:'A8.net・もしもアフィリエイト登録。仕組みを理解する'},
-    {t:'ブログまたはXを開設',d:'無料のnoteかXで発信開始。SEOより習慣化を優先'},
-    {t:'最初の1,000円を稼ぐ',d:'小さくても成功体験を作ることが最重要'},
-    {t:'コンテンツを積み上げる',d:'週2〜3本のペースで継続。検索流入を育てる'},
-    {t:'月3万円の安定収益へ',d:'実績が出た媒体に集中投資。仕組みを複製する'}
-  ]},
-  'デザイン':{title:'グラフィックデザイン→LPデザイン専門',period:'2〜4ヶ月',steps:[
-    {t:'Canvaで実績ポートフォリオ作成',d:'SNSバナー・サムネをサンプル制作。Behanceに掲載'},
-    {t:'クラウドワークスで初受注',d:'サムネ・アイコン案件で実績を積む（1件1,000円〜）'},
-    {t:'LP・バナー専門に絞る',d:'単価の高いLP制作案件（1件3〜10万円）に絞って営業'},
-    {t:'SNSでデザイン投稿',d:'Xでbefore/after投稿。フォロワーから直接依頼を獲得'},
-    {t:'テンプレート販売',d:'Canvaテンプレをnote・BOOTHで販売'},
-    {t:'デザインコンサルへ',d:'ブランディング相談で月額10〜30万円のサービスへ'}
-  ]},
-  'プログラミング':{title:'フリーランスエンジニア最短ルート',period:'3〜6ヶ月',steps:[
-    {t:'得意言語を1つ決める',d:'Python・JavaScript・PHPなど1つに絞って深める'},
-    {t:'クラウドワークスで小案件受注',d:'5〜10万円のスクレイピング・ツール制作案件から'},
-    {t:'GitHubを整備する',d:'ポートフォリオをGitHubに公開。READMEを充実させる'},
-    {t:'エージェント登録',d:'レバテック・クラウドテックに登録。月60〜100万案件を狙う'},
-    {t:'SaaS・ツール販売',d:'作ったツールをnote・BASEで販売（1,000〜5万円）'},
-    {t:'技術系YouTubeで影響力',d:'解説動画でフォロワー獲得→コンサル・勉強会へ'}
-  ]},
-  '営業・コミュニケーション':{title:'高単価コンサル・代理店モデル',period:'1〜3ヶ月',steps:[
-    {t:'得意ジャンルを1つ決める',d:'保険・不動産・人材など得意な業界でコンサルを開始'},
-    {t:'SNSで専門家ポジションを作る',d:'業界知識をXで毎日発信。DM営業の土台を作る'},
-    {t:'無料相談→有料コンサルへ',d:'最初は無料で実績作り。成果が出たら5〜10万円/月で継続'},
-    {t:'代理店・アフィリ提携',d:'金融・保険商品のアフィリで成果報酬を稼ぐ'},
-    {t:'グループコンサル化',d:'1:Nモデルで月額10万円×5人などの設計へ'},
-    {t:'法人顧問契約へ',d:'月30〜50万円の顧問契約でストック収益を確保'}
-  ]},
-};
-let rmChecks=JSON.parse(localStorage.getItem('rmChecks')||'{}');
-let rmCurrentKey='';
-
-function generateRoadmap(){
-  const skill=document.getElementById('rm-skill').value;
-  const goal=document.getElementById('rm-goal').value;
-  const time=document.getElementById('rm-time').value;
-  const key=skill in roadmaps?skill:'特になし・初心者';
-  rmCurrentKey=key;
-  const rm=roadmaps[key];
-  document.getElementById('rm-summary').style.display='block';
-  document.getElementById('rm-recommend').innerHTML=`<div style="font-size:1rem;font-weight:700;color:var(--accent)">${rm.title}</div>`;
-  document.getElementById('rm-period-txt').textContent=`目標達成期間目安: ${rm.period} ／ 目標: ${goal}`;
-  if(!rmChecks[key]) rmChecks[key]=rm.steps.map(()=>false);
-  updateRmProgress();
-  const steps=document.getElementById('rm-steps');
-  steps.innerHTML=rm.steps.map((s,i)=>`
-    <div class="roadmap-step">
-      <div class="step-line">
-        <div class="step-dot ${rmChecks[key][i]?'done':''}" id="sdot-${i}">${i+1}</div>
-        ${i<rm.steps.length-1?'<div class="step-connector"></div>':''}
-      </div>
-      <div class="step-content">
-        <div class="step-title">${s.t}</div>
-        <div class="step-desc">${s.d}</div>
-        <label class="step-check"><input type="checkbox" ${rmChecks[key][i]?'checked':''} onchange="toggleStep(${i},this)"> 完了済み</label>
-      </div>
-    </div>
-  `).join('');
-  toast('ロードマップを生成しました！');
-}
-function toggleStep(i,el){
-  rmChecks[rmCurrentKey][i]=el.checked;
-  localStorage.setItem('rmChecks',JSON.stringify(rmChecks));
-  const dot=document.getElementById('sdot-'+i);
-  if(el.checked)dot.classList.add('done');else dot.classList.remove('done');
-  updateRmProgress();
-}
-function updateRmProgress(){
-  const checks=rmChecks[rmCurrentKey]||[];
-  const done=checks.filter(Boolean).length;
-  const total=checks.length;
-  const pct=total?Math.round(done/total*100):0;
-  document.getElementById('rm-progress').style.width=pct+'%';
-  document.getElementById('rm-progress-txt').textContent=`${done} / ${total} 完了（${pct}%）`;
-}
-
-// ══════════════════════════════════════════
-// 5. NOTE ARTICLE
-// ══════════════════════════════════════════
-let noteHistory=JSON.parse(localStorage.getItem('noteHistory')||'[]');
-let currentNoteOutput='';
-
-function generateNote(){
-  const kw=document.getElementById('note-kw').value||'副業';
-  const purpose=document.getElementById('note-purpose').value;
-  const style=document.getElementById('note-style').value;
-  const titles=[
-    `【完全版】${kw}で月収を上げた人がやっていた3つのこと`,
-    `${kw}を始める前に絶対知っておくべき5つの落とし穴`,
-    `未経験から${kw}で稼ぐ最短ロードマップ2024`,
-    `${kw}で結果が出ない人に共通する「致命的な間違い」`,
-    `${kw}のリアルな話。私が3ヶ月で変わったこと全部書きます`
-  ];
-  const selectedTitle=titles[0];
-  const hooks={
-    'フレンドリー・口語体':'この記事を読んでいるあなた、もしかして',
-    '丁寧・ビジネス調':'本記事では、多くの方が関心をお持ちの',
-    '熱量高め・煽り系':'はっきり言います。'
-  };
-  const output=`# ${selectedTitle}
-
-## はじめに
-${hooks[style]}「${kw}」について、実践ベースで解説します。
-
----
-
-## 目次
-1. なぜ今「${kw}」なのか
-2. 結果が出る人と出ない人の違い
-3. 最短で稼ぐための具体的ステップ
-4. よくある失敗パターンと対策
-5. まとめ・次のアクション
-
----
-
-## 1. なぜ今「${kw}」なのか
-
-日本の平均給与が伸び悩む中、${kw}に注目が集まっています。
-
-実際に私の周りで${kw}を始めた人のうち、
-**6ヶ月継続した人の8割が月1万円以上の収益を達成**しました。
-
-重要なのは「何をやるか」ではなく「どう続けるか」です。
-
----
-
-## 2. 結果が出る人と出ない人の違い
-
-結果が出る人の共通点：
-- **行動が速い**（考える前にやる）
-- **発信を続ける**（結果が出なくても3ヶ月は継続）
-- **数字で管理する**（感覚ではなくデータで判断）
-
-結果が出ない人の共通点：
-- 完璧な準備を待ち続ける
-- 1〜2ヶ月でやめる
-- 複数のことを同時にやりすぎる
-
----
-
-## 3. 最短で稼ぐための具体的ステップ
-
-### STEP 1: 環境を整える（1週間）
-必要なアカウント・ツールを準備します。費用はほぼゼロでOK。
-
-### STEP 2: 最初の1円を稼ぐ（2〜4週間）
-金額は関係ありません。「稼げる仕組み」を体験することが目的です。
-
-### STEP 3: 仕組みを改善する（1〜3ヶ月）
-データを見て改善を繰り返します。ここが9割の人が止まるポイント。
-
-### STEP 4: スケールする（3〜6ヶ月）
-うまくいった方法を拡大します。ここで収益が急増します。
-
----
-
-## 4. よくある失敗パターンと対策
-
-**失敗①: ツールや情報収集に時間を使いすぎる**
-→ 対策: 最初の1ヶ月は「発信」だけに集中する
-
-**失敗②: 結果が出ないと方向転換しすぎる**
-→ 対策: 3ヶ月は同じ方法を続けると決める
-
-**失敗③: 一人で抱え込む**
-→ 対策: 仲間を作る or コミュニティに入る
-
----
-
-## まとめ・次のアクション
-
-${kw}で稼ぐために今日やること：
-
-1. [ ] この記事をブックマークする
-2. [ ] 必要なアカウントを今日中に作る
-3. [ ] 最初の発信を今週中にする
-
----
-
-${purpose==='LINE誘導'?`## 🎁 無料特典のお知らせ
-LINE登録で「${kw}完全攻略マニュアル」をプレゼント中！
-今すぐ友だち追加 → [こちらから](#)`:
-purpose==='有料販売（note）'?`---
-*この続きは有料記事です（¥980）*
-購入者限定で実際のスクリーンショットと数字を全公開しています。`:
-'最後まで読んでいただきありがとうございます。フォローといいねをよろしくお願いします！'}`;
-
-  currentNoteOutput=output;
-  document.getElementById('note-output-card').style.display='block';
-  document.getElementById('note-output').innerHTML=output.replace(/^# (.+)$/m,'<h1 style="font-size:1.2rem;font-weight:700;margin-bottom:8px">$1</h1>')
-    .replace(/^## (.+)$/gm,'<h2 style="font-size:1rem;font-weight:700;margin:16px 0 6px;color:var(--accent)">$2</h2>'.replace('$2','$1'))
-    .replace(/^### (.+)$/gm,'<h3 style="font-size:.88rem;font-weight:700;margin:12px 0 4px">$1</h3>')
-    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
-    .replace(/\n/g,'<br>');
-  // Save history
-  noteHistory.unshift({kw,title:selectedTitle,date:new Date().toLocaleDateString('ja-JP'),id:Date.now()});
-  if(noteHistory.length>20)noteHistory.pop();
-  localStorage.setItem('noteHistory',JSON.stringify(noteHistory));
-  renderNoteHistory();
-  toast('記事を生成しました！');
-}
-function copyNote(){copyText(currentNoteOutput)}
-function renderNoteHistory(){
-  const el=document.getElementById('note-history-list');
-  if(!noteHistory.length){el.innerHTML='<div style="color:var(--muted);font-size:.78rem;text-align:center;padding:20px">まだ生成なし</div>';return}
-  el.innerHTML=noteHistory.map(h=>`
-    <div style="padding:8px;border-bottom:1px solid var(--border)">
-      <div style="font-size:.72rem;color:var(--muted)">${h.date}</div>
-      <div style="font-size:.78rem;margin-top:2px">${h.title.substring(0,40)}...</div>
-      <span class="badge badge-purple" style="margin-top:4px">${h.kw}</span>
-    </div>
-  `).join('');
-}
-renderNoteHistory();
-
-// ══════════════════════════════════════════
-// 6. DM TOOL
-// ══════════════════════════════════════════
-let dmSentList=JSON.parse(localStorage.getItem('dmSent')||'[]');
-let dmPatterns=['','',''];
-
-function generateDM(){
-  const username=document.getElementById('dm-username').value||'相手';
-  const profile=document.getElementById('dm-profile').value||'副業に興味がある方';
-  const offer=document.getElementById('dm-offer').value||'ノアの方舟プロジェクト';
-  dmPatterns=[
-    `${username} さん、はじめまして。\n\nプロフィールを拝見し、${profile}という点に共感してご連絡させていただきました。\n\n私は現在、${offer}に取り組んでおり、${username} さんのお力をお借りできればと思っております。\n\nもしよろしければ、一度詳しいお話を聞いていただけますでしょうか？\n\nお時間をいただけますと幸いです。よろしくお願いいたします。`,
-
-    `${username} さん、こんにちは！✨\n\nプロフ見てたら「あ、この人絶対合う！」と思って思い切ってDMしました笑\n\n「${profile}」ってとこ、めっちゃ共感です。\n\n実は今、${offer}っていう面白いことやってて、一緒にやれる人探してるんですよね〜。\n\n5分だけ話せます？ 絶対損しないと思うので！`,
-
-    `${username} さん！\n\n正直に言います。あなたのプロフ見て「この人は本物だ」と確信しました。\n\n「${profile}」——まさにその状況にいる人にしか伝えていない話があります。\n\n${offer}で今月すでに動いている人がいます。\n\nあなたが乗り遅れる前に、今すぐ返信してください。\n\n先着で動いた人だけが結果を出しています。🔥`
-  ];
-  document.getElementById('dm-output-card').style.display='block';
-  ['堅め・丁寧','カジュアル','煽り系'].forEach((_,i)=>{
-    document.getElementById('dm-tab-'+i).innerHTML=`
-      <div class="gen-item">
-        <div class="gen-text">${dmPatterns[i].replace(/\n/g,'<br>')}</div>
-        <button class="copy-btn" onclick="copyText(dmPatterns[${i}])">コピー</button>
-      </div>
-    `;
-  });
-  toast('DM文を3パターン生成しました！');
-}
-function dmTab(i,el){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
-  document.getElementById('dm-tab-'+i).classList.add('active');
-}
-function addDMSent(){
-  const u=document.getElementById('dm-add-user').value.trim();
-  if(!u)return;
-  dmSentList.unshift({username:u,date:new Date().toLocaleDateString('ja-JP'),id:Date.now()});
-  localStorage.setItem('dmSent',JSON.stringify(dmSentList));
-  document.getElementById('dm-add-user').value='';
-  renderDMSent();toast('送信済みに追加しました！');
-}
-function renderDMSent(){
-  const el=document.getElementById('dm-sent-list');
-  if(!dmSentList.length){el.innerHTML='<div style="color:var(--muted);font-size:.78rem;text-align:center;padding:20px">まだ送信記録なし</div>';return}
-  el.innerHTML=dmSentList.map((d,i)=>`
-    <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)">
-      <span style="font-size:.82rem;flex:1">${d.username}</span>
-      <span style="font-size:.68rem;color:var(--muted)">${d.date}</span>
-      <span class="badge badge-green">送信済</span>
-      <button class="btn btn-danger" style="padding:2px 6px;font-size:.68rem" onclick="deleteDMSent(${i})">✕</button>
-    </div>
-  `).join('');
-}
-function deleteDMSent(i){dmSentList.splice(i,1);localStorage.setItem('dmSent',JSON.stringify(dmSentList));renderDMSent()}
-renderDMSent();
-
-// ══════════════════════════════════════════
-// 7. RIVAL RESEARCH
-// ══════════════════════════════════════════
-function addRivalInput(){
-  const div=document.createElement('div');
-  div.className='form-group';div.style.display='flex';div.style.gap='8px';
-  div.innerHTML=`<input class="rival-url" placeholder="@アカウント名 または プロフィールURL" style="flex:1" /><button class="btn btn-ghost btn-sm" onclick="removeRivalInput(this)">✕</button>`;
-  document.getElementById('rival-inputs').appendChild(div);
-}
-function removeRivalInput(btn){btn.parentElement.remove()}
-let rivalEngageChart=null;
-function analyzeRivals(){
-  const inputs=[...document.querySelectorAll('.rival-url')].map(i=>i.value.trim()).filter(Boolean);
-  if(!inputs.length){toast('アカウントを入力してください','var(--red)');return}
-  const buzzes=['副業','稼ぐ','月収','初心者','無料','限定','今すぐ','完全版','実績','爆益'];
-  const cats=['教育系','情報発信','体験談','ノウハウ','煽り系'];
-  const accounts=inputs.map(url=>{
-    const name=url.replace(/https?:\/\/[^/]+\//,'').replace(/^@/,'@').split('/')[0]||url;
-    return {
-      name,
-      followers:Math.floor(Math.random()*50000)+500,
-      freq:(Math.random()*14+1).toFixed(1),
-      engage:(Math.random()*8+0.5).toFixed(1),
-      buzz:buzzes.sort(()=>Math.random()-.5).slice(0,3),
-      cat:cats[Math.floor(Math.random()*cats.length)]
-    };
-  });
-  document.getElementById('rival-result').style.display='block';
-  document.getElementById('rival-tbody').innerHTML=accounts.map(a=>`
-    <tr>
-      <td><strong>${a.name}</strong></td>
-      <td>${fmtNum(a.followers)}人</td>
-      <td>${a.freq}回</td>
-      <td><span class="badge ${parseFloat(a.engage)>4?'badge-green':'badge-yellow'}">${a.engage}%</span></td>
-      <td><div class="chip-list">${a.buzz.map(b=>`<span class="chip">${b}</span>`).join('')}</div></td>
-      <td><span class="badge badge-purple">${a.cat}</span></td>
-    </tr>
-  `).join('');
-  // Engage chart
-  const ctx=document.getElementById('rival-engage-chart').getContext('2d');
-  if(rivalEngageChart)rivalEngageChart.destroy();
-  rivalEngageChart=new Chart(ctx,{type:'bar',data:{
-    labels:accounts.map(a=>a.name),
-    datasets:[{label:'エンゲージメント率%',data:accounts.map(a=>parseFloat(a.engage)),backgroundColor:'rgba(167,139,250,.6)',borderColor:'var(--accent2)',borderWidth:1,borderRadius:4}]
-  },options:{plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'var(--muted)',font:{size:10}}},y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'var(--muted)',font:{size:10}}}}}});
-  // Buzzwords
-  const allBuzz={};accounts.forEach(a=>a.buzz.forEach(b=>{allBuzz[b]=(allBuzz[b]||0)+1}));
-  const sorted=Object.entries(allBuzz).sort((a,b)=>b[1]-a[1]);
-  document.getElementById('rival-buzzwords').innerHTML=`<div class="chip-list">${sorted.map(([w,c])=>`<span class="chip">${w} <strong style="color:var(--accent)">(${c})</strong></span>`).join('')}</div>`;
-  // Advice
-  const topEngage=accounts.sort((a,b)=>parseFloat(b.engage)-parseFloat(a.engage))[0];
-  document.getElementById('rival-advice').innerHTML=`
-    • <strong>${topEngage.name}</strong> がエンゲージ率最高（${topEngage.engage}%）。投稿スタイルを参考にする。<br>
-    • 共通バズワード「${sorted.slice(0,2).map(([w])=>w).join('・')}」を自分の投稿に積極採用する。<br>
-    • 平均投稿頻度: <strong>${(accounts.reduce((s,a)=>s+parseFloat(a.freq),0)/accounts.length).toFixed(1)}回/週</strong>。この頻度以上で投稿すると競合に勝てる。<br>
-    • 上位アカウントが使う「${topEngage.cat}」カテゴリの投稿を増やす。
-  `;
-  toast('分析完了！');
-}
-
-// ══════════════════════════════════════════
-// 8. SIMULATOR
-// ══════════════════════════════════════════
-let simChart=null;
-function initSimChart(){
-  const ctx=document.getElementById('sim-chart').getContext('2d');
-  if(simChart)simChart.destroy();
-  simChart=new Chart(ctx,{type:'line',data:{labels:[],datasets:[
-    {label:'月収',data:[],borderColor:'var(--accent)',backgroundColor:'rgba(79,142,247,.1)',fill:true,tension:0.4,pointRadius:3},
-    {label:'純利益',data:[],borderColor:'var(--green)',backgroundColor:'rgba(52,211,153,.08)',fill:true,tension:0.4,pointRadius:3},
-  ]},options:{plugins:{legend:{labels:{color:'var(--muted)',font:{size:10}}}},scales:{x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'var(--muted)',font:{size:10}}},y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'var(--muted)',font:{size:10},callback:v=>'¥'+v.toLocaleString()}}}}});
-}
-function updateSim(){
-  const access=parseInt(document.getElementById('sim-access').value);
-  const conv=parseFloat(document.getElementById('sim-conv').value);
-  const price=parseInt(document.getElementById('sim-price').value);
-  const cost=parseInt(document.getElementById('sim-cost').value);
-  const growth=parseFloat(document.getElementById('sim-growth').value)/100;
-  const target=parseInt(document.getElementById('sim-target').value);
-  document.getElementById('sim-access-val').textContent=fmtNum(access);
-  document.getElementById('sim-conv-val').textContent=conv;
-  document.getElementById('sim-price-val').textContent=fmtYen(price);
-  document.getElementById('sim-cost-val').textContent=fmtYen(cost);
-  document.getElementById('sim-growth-val').textContent=Math.round(growth*100);
-  document.getElementById('sim-target-val').textContent=fmtYen(target);
-  const contracts=access*(conv/100);
-  const revenue=contracts*price;
-  const profit=revenue-cost;
-  document.getElementById('sim-monthly').textContent=fmtYen(Math.round(profit));
-  document.getElementById('sim-contracts').textContent=Math.round(contracts)+'件';
-  // 12 month projection
-  const labels=[];const revenues=[];const profits=[];
-  let curAccess=access;
-  let reachMonth=null;
-  for(let i=1;i<=12;i++){
-    labels.push(i+'ヶ月目');
-    const r=curAccess*(conv/100)*price;
-    const p=r-cost;
-    revenues.push(Math.round(r));profits.push(Math.round(p));
-    if(reachMonth===null&&p>=target)reachMonth=i;
-    curAccess=Math.round(curAccess*(1+growth));
-  }
-  document.getElementById('sim-annual').textContent=fmtYen(profits.reduce((s,v)=>s+Math.max(0,v),0));
-  document.getElementById('sim-reach').textContent=reachMonth?reachMonth+'ヶ月後':'12ヶ月超';
-  if(simChart){simChart.data.labels=labels;simChart.data.datasets[0].data=revenues;simChart.data.datasets[1].data=profits;simChart.update()}
-}
 
 // ══════════════════════════════════════════
 // 9. VIDEO RANKING
@@ -1973,39 +1423,6 @@ if(!videos){videos=[
   {id:9,title:'副業×ノアプロジェクト 参加者の声',cat:'ツアー申込',views:18200,url:'',week:[2000,7000,13000,18200]},
   {id:10,title:'方舟QRスキャン体験イベントレポ',cat:'ドローンショー',views:12300,url:'',week:[1000,4000,9000,12300]},
 ]}
-let rankingChart=null;
-
-function initRankingChart(){
-  const top5=videos.sort((a,b)=>b.views-a.views).slice(0,5);
-  const ctx=document.getElementById('rank-chart').getContext('2d');
-  if(rankingChart)rankingChart.destroy();
-  const colors=['rgba(79,142,247,.7)','rgba(52,211,153,.7)','rgba(167,139,250,.7)','rgba(251,191,36,.7)','rgba(248,113,113,.7)'];
-  rankingChart=new Chart(ctx,{type:'line',data:{
-    labels:['4週前','3週前','2週前','今週'],
-    datasets:top5.map((v,i)=>({label:v.title.substring(0,15)+'…',data:v.week||[0,0,0,v.views],borderColor:colors[i],backgroundColor:'transparent',tension:0.4,pointRadius:4}))
-  },options:{plugins:{legend:{labels:{color:'var(--muted)',font:{size:10},boxWidth:10}}},scales:{x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'var(--muted)',font:{size:10}}},y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'var(--muted)',font:{size:10},callback:v=>v>=10000?(v/10000).toFixed(0)+'万':v}}}}});
-}
-
-function renderRanking(){
-  const sorted=videos.slice().sort((a,b)=>b.views-a.views).slice(0,10);
-  const total=sorted.reduce((s,v)=>s+v.views,0);
-  document.getElementById('rank-total-views').textContent=fmtNum(total);
-  document.getElementById('rank-update-date').textContent=new Date().toLocaleDateString('ja-JP');
-  document.getElementById('rank-top-title').textContent=sorted[0]?.title||'―';
-  const catEmoji={'ドローンショー':'🚁','説明アニメ広告':'📽️','ツアー申込':'🚢','スイバー（水上タクシー）':'🛥️'};
-  const catColor={'ドローンショー':'badge-blue','説明アニメ広告':'badge-purple','ツアー申込':'badge-green','スイバー（水上タクシー）':'badge-yellow'};
-  document.getElementById('rank-list').innerHTML=sorted.map((v,i)=>`
-    <div class="rank-item">
-      <div class="rank-num ${i===0?'rank-1':i===1?'rank-2':i===2?'rank-3':'other'}">${i<3?['🥇','🥈','🥉'][i]:i+1}</div>
-      <div class="rank-thumb">${catEmoji[v.cat]||'🎬'}</div>
-      <div class="rank-info">
-        <div class="rank-title">${v.title}</div>
-        <div class="rank-meta"><span class="badge ${catColor[v.cat]||'badge-blue'}">${v.cat}</span></div>
-      </div>
-      <div class="rank-views">▶ ${fmtNum(v.views)}</div>
-    </div>
-  `).join('');
-}
 function openAddVideoModal(){document.getElementById('add-video-modal').classList.add('open')}
 function closeAddVideoModal(){document.getElementById('add-video-modal').classList.remove('open')}
 function addVideo(){
@@ -2016,21 +1433,14 @@ function addVideo(){
   if(!title||!views){toast('タイトルと再生数を入力してください','var(--red)');return}
   videos.push({id:Date.now(),title,cat,views,url,week:[Math.round(views*.3),Math.round(views*.6),Math.round(views*.85),views]});
   localStorage.setItem('videos',JSON.stringify(videos));
-  renderRanking();initRankingChart();
   closeAddVideoModal();toast('動画を追加しました！');
   document.getElementById('v-title').value='';document.getElementById('v-views').value='';document.getElementById('v-url').value='';
 }
-renderRanking();
-
 // Close modals on overlay click
 document.querySelectorAll('.modal-overlay').forEach(m=>{
   m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')});
 });
 
-// Init sim chart on load if active
-if(document.getElementById('page-simulator').classList.contains('active')){
-  initSimChart();updateSim();
-}
 
 // ══════════════════════════════════════════
 // THREADS AUTO POST
@@ -2056,6 +1466,9 @@ const threadsTemplates={
     'スイバー（水上タクシー）':[
       `スイバーに初めて乗った日のことを忘れません。\n\n川の上から見る街並みは、いつも歩いている場所なのに、全く別の世界に見えました。\n\n「移動」が「体験」に変わる瞬間がある。\n\nスイバーはそれを、日常に届けようとしています🛥️\n\nあなたは水の上から、自分の街を見たことがありますか？`,
     ],
+    '184型Tシャツ':[
+      `万博船から降りた瞬間、気づいた。\n\n「この感動、どこかに残したい」\n\n写真を撮っても、なんか足りない。チケットは財布に眠るだけ。何か、毎日一緒にいられるものが欲しかった。\n\nそこで生まれたのが「184型Tシャツ」です。\n\n万博船の船体番号「184」を刻んだ、白と黒のシンプルな一枚。\n\n着るたびに、あの日の海風と景色が蘇ってくる気がします。\n\nあなたの万博の記憶を、クローゼットに刻んでください。`,
+    ],
   },
   'thread':{
     '副業・マネタイズ':[
@@ -2063,6 +1476,11 @@ const threadsTemplates={
        `【2/3】「発信」を習慣にする。\n\n毎日じゃなくていい。週3回でいい。\n\n大切なのは「継続」です。\n\n発信を続けると、検索されるようになる。見つけてもらえるようになる。そこから全てが動き始めます。`,
        `【3/3】最初の「小さな成功」を全力で祝う。\n\n1,000円の収益でも、初めての問い合わせでも。\n\nそれが「できる」という証拠です。\n\n小さな成功を積み重ねた先に、大きな数字があります。\n\nまずは動いてみてください。`,
       ],
+    ],
+    '184型Tシャツ':[
+      [`「184型Tシャツ」について話します。👕\n\n【1/3】なぜ「184」なのか。\n\n大阪万博を走った万博船の船体番号が184。\n水上を颯爽と走るあの船に乗った体験は、忘れられない記憶になりました。\n\nその「番号」を、日常に刻みたかった。`,
+       `【2/3】シンプルを選んだ理由。\n\n白と黒。たった2色。\n\nロゴも余計な装飾もない。ただ「184」という数字だけ。\n\nシンプルだから毎日着られる。シンプルだから何年も飽きない。\nそしてわかる人にはわかる——万博船に乗った仲間のしるし。`,
+       `【3/3】誰に着てほしいか。\n\n万博船に乗ったあなた。大阪を愛する人。\n日本を旅したインバウンドの方。大切な人へのプレゼントに悩んでいる人。\n\nすべての人に、この一枚が届きますように。\n\nプロフのリンクから購入できます。一緒に万博の記憶を着ましょう👕⛵`],
     ],
     'スイバー（水上タクシー）':[
       [`スイバー（水上タクシーアプリ）について話します。\n\n【1/3】スイバーとは何か？\n\n川・海・湖を使った次世代の都市交通サービスです。\nアプリで呼べば、水上を走るタクシーがすぐに来る。\n\n渋滞がない。信号がない。ストレスがない。`,
@@ -2087,6 +1505,9 @@ const threadsTemplates={
     'スイバー（水上タクシー）':[
       `スイバー（水上タクシー）でできること:\n\n🛥️ アプリで即時配車\n🌊 渋滞ゼロの水上移動\n🌿 電動船でCO2排出ゼロ\n📸 水上フォトツアー\n🏙️ 観光×通勤×緊急対応\n🤝 ノアの方舟プロジェクト連携\n\nまずはアプリ登録👇 プロフのリンクから！`,
     ],
+    '184型Tシャツ':[
+      `「184型Tシャツ」でできること:\n\n⛵ 万博船の記憶を毎日纏える\n👕 白×黒シンプルで何にでも合う\n🎁 万博来場者へのプレゼントに最適\n🌏 インバウンドにも刺さる日本土産\n📸 大阪万博のフォトスポットで映える\n🛒 プロフリンクからすぐ購入できる\n\nプロフのリンクから購入できます！`,
+    ],
   },
 };
 
@@ -2102,6 +1523,32 @@ function generateThreads(){
   const htCount=parseInt(document.getElementById('th-hashtag').value);
   const hashtags=['#副業','#マネタイズ','#ノアの方舟','#ドローンショー','#体験型観光','#副業初心者','#在宅ワーク','#自由な働き方','#スイバー','#水上タクシー','#水上移動','#MaaS'];
   const htStr=htCount>0?'\n\n'+hashtags.sort(()=>Math.random()-.5).slice(0,htCount).join(' '):'';
+
+  // 184型Tシャツ×デザイン専用テンプレート
+  if(genre==='184型Tシャツ' && tsCurrentDesign.name){
+    const key=resolveDesignKey(tsCurrentDesign.name);
+    const dtpl=key&&tshirtDesignTemplates[key];
+    if(dtpl){
+      const n=tsCurrentDesign.name, l=tsCurrentDesign.link;
+      let posts=[];
+      if(format==='thread' && dtpl.th_thread){
+        posts=dtpl.th_thread.map(s=>applyTsVars(s,n,l)+htStr);
+      } else if(format==='list' && dtpl.th_list){
+        posts=[applyTsVars(dtpl.th_list,n,l)+htStr];
+      } else if(dtpl.th_single){
+        posts=[applyTsVars(dtpl.th_single,n,l)+htStr];
+      }
+      if(posts.length){
+        thGeneratedPosts=posts;
+        thSwiperIdx=0;
+        renderThSwiper();
+        document.getElementById('th-gen-count').style.display='inline';
+        toast('Threads投稿を生成しました！');
+        return;
+      }
+    }
+  }
+
   const tplMap=threadsTemplates[format]||threadsTemplates['single'];
   const tpl=tplMap[genre]||tplMap[Object.keys(tplMap)[0]]||[];
   if(!tpl.length){toast('このジャンルのテンプレートを追加中です','var(--yellow)');return}
@@ -2723,10 +2170,636 @@ function toggleSidebar(){
   document.getElementById('sidebar').classList.toggle('open');
   document.getElementById('sidebar-overlay').classList.toggle('open');
 }
+// ══ Tシャツスケジュール連携 ══
+const TS_SHEET_CSV = 'https://docs.google.com/spreadsheets/d/1zIAiTvoD_E9j08bvf2SMY-6HeCfOr6_-NHfNZvsdXZM/export?format=csv';
+let tsCurrentDesign = { name: '', link: '' }; // グローバル状態
+
+// デザイン別専用テンプレート
+const tshirtDesignTemplates = {
+  'I Love Japan T': {
+    x: [
+      `日本を愛するすべての人へ届けたい。🇯🇵\n\n「I Love Japan T」\n\n大阪万博・万博船から生まれた、JAPANへの魂を纏う一枚。\n{target}の方にこそ着てほしい。\nプロフから→ {link}`,
+      `"I Love Japan"——この言葉が着られるようになりました。🇯🇵👕\n\n日本が好きな{target}へ。\n「I Love Japan T」万博船コレクション。\nプロフリンクから→ {link}`,
+      `外国に行ったとき「日本人であることが誇らしかった」経験、ありますか？🇯🇵\n\n「I Love Japan T」は、その気持ちをそのまま着られる一枚です。\n{target}の方→ {link}`,
+      `インバウンドが一番手に取る日本土産がこれです。🇯🇵\n\n「I Love Japan T」大阪万博・万博船発。\n日本の魂を纏うデザイン。\n{target}の方への最高の土産にも。\n{link}`,
+      `万博来場者に一番人気の記念品——「I Love Japan T」でした。🏅\n\n{target}の方、理由はプロフリンクで確認を🔗\n{link}`,
+      `「JAPAN」を着て、世界に発信しませんか。🌏\n\n「I Love Japan T」万博船が生んだ、日本愛のカタチ。\n着るたびに、誇りが蘇ります。\n{target}の方→ {link}`,
+      `プレゼントに迷っている方へ。🎁\n\n「I Love Japan T」は\n海外好き・日本が好き・{target}すべてに刺さります。\nプロフリンクから→ {link}`,
+      `万博船に乗った記憶を、着て持ち帰る。⛵🇯🇵\n\n「I Love Japan T」\n{target}の方、ぜひ一度手に取ってみてください。\n→ {link}`,
+    ],
+    th_single: `「I Love Japan T」について話します。🇯🇵\n\n大阪万博を走った万博船から生まれた一枚。\n「日本を愛する」というシンプルで強い言葉を、そのまま着られるTシャツにしました。\n\n万博来場者・大阪府民・インバウンドの方——\nあなたの「Japan Love」を、日常に纏ってください。\n\nプロフのリンクから購入できます→ {link}`,
+    th_thread: [
+      `「I Love Japan T」について話します。🇯🇵\n\n【1/3】なぜ「I Love Japan」なのか。\n\n大阪万博で出会った、国籍を超えた「Japan Love」の瞬間があります。\n言語は違う。文化も違う。\nでも「Japan、最高」という気持ちは、一瞬で伝わった。`,
+      `【2/3】その感動を纏う一枚。\n\n言葉にできない想いを、服にしました。\n\n「I Love Japan T」\nシンプルな文字と万博船のエッセンスだけ。\nだから国籍も年代も問わず、誰でも着られる。\nこれが最大のこだわりです。`,
+      `【3/3】着るたびに、あの日を思い出す。\n\n万博船に乗った日、インバウンドの方が涙を流しながら「Japan is amazing」と言っていました。\n\nその言葉がこのTシャツになりました。\n\n{target}の方へ。プロフのリンクから→ {link}\n一緒に「Japan Love」を世界へ🌏`,
+    ],
+    th_list: `「I Love Japan T」で体験できること:\n\n🇯🇵 日本愛を毎日纏える\n🌏 インバウンドとの会話が生まれる\n⛵ 万博船の記憶と繋がる\n🎁 海外好きな人へのプレゼントに最適\n📸 大阪万博フォトスポットで映える\n🛒 プロフリンクからすぐ購入\n\nプロフから→ {link}`,
+    ig_casual: `日本を、着る。🇯🇵✨\n\n「I Love Japan T」を手に入れてから、旅先での自己紹介が変わりました。\n\nシンプルだから毎日着られる。\nJapan Loveな方に届けたい一枚。\n\n万博来場者・大阪府民・旅行好きの方にぜひ🙌`,
+    ig_luxury: `日本を愛するということを、どう表現しますか。🇯🇵\n\n「I Love Japan T」は、その答えの一つです。\n\n言葉より先に伝わる、シンプルで強いメッセージ。\n上質な日常を纏う方へ。`,
+    ig_info: `【I Love Japan T 詳細】📋\n\n✅ 対象: 万博来場者・大阪府民・インバウンド・Japan好き\n✅ 用途: 普段使い・旅行・土産・プレゼント\n✅ 購入: プロフのリンクから → {link}\n\n万博船から生まれた、日本愛を纏う唯一の一枚です🇯🇵`,
+    ig_engage: `あなたにとって「I Love Japan」な瞬間って、どんなとき？🇯🇵🤔\n\nコメントで教えてください👇\n\n「I Love Japan T」\n万博船から生まれた、その想いを纏う一枚。`,
+  },
+
+  'ヨットクラブT': {
+    x: [
+      `ヨットクラブの風を、日常に纏う。⛵\n\n「ヨットクラブT」\n\n大阪湾・万博船からインスパイアされたマリンスタイルの一枚。\n{target}の方へ。プロフから→ {link}`,
+      `海が好き。船が好き。自由が好き。⛵\n\nそんな{target}のために作りました。\n「ヨットクラブT」万博船コレクション。\nプロフリンクから→ {link}`,
+      `「それ、どこのブランドですか？」と聞かれる服があります。👕\n\n「ヨットクラブT」\n万博船コレクションの中でも特にクラス感のある一枚。\n{target}の方、チェックを→ {link}`,
+      `大阪湾、万博船、そして海——⛵\n\nその記憶をマリンスタイルで纏う。\n「ヨットクラブT」\n{target}の方に届けたい一枚です。\n→ {link}`,
+      `夏が来たら、これ一枚で決まる。☀️⛵\n\n「ヨットクラブT」\n海にも、街にも、旅先にも合うデザイン。\n{target}の皆さんにぴったりです。\nプロフリンクから→ {link}`,
+      `リゾートでも、カジュアルデートでも万能です。⛵\n\n「ヨットクラブT」万博船コレクション最旬の一枚。\n{target}の方、ぜひ着てみてください。\n→ {link}`,
+      `ヨット・クラブ・船——この3要素が好きな方、集まってください。🙋\n\n「ヨットクラブT」は{target}のためにデザインされた一枚です。\nプロフから→ {link}`,
+      `万博船に乗った日、海風が最高だった。⛵\n\nその感覚をそのまま着られるTシャツが生まれました。\n「ヨットクラブT」{target}の方へ。\n{link}`,
+    ],
+    th_single: `「ヨットクラブT」について話します。⛵\n\n大阪万博・万博船から生まれた、マリンスタイルの一枚。\n「ヨットクラブ」という言葉が持つ、自由と上質さをシンプルに表現しました。\n\n海が好きな人、船が好きな人、夏が好きな人——すべての人に届けたい。\n\nプロフのリンクから購入できます→ {link}`,
+    th_thread: [
+      `「ヨットクラブT」について話します。⛵\n\n【1/3】このTシャツが生まれた理由。\n\n大阪湾を走る万博船の甲板に立ったとき、風が全然違いました。\n都市の喧騒が消えて、ただ海と空と船だけになる。\n\nその瞬間を日常に持ち帰りたかった。`,
+      `【2/3】「ヨットクラブ」というコンセプト。\n\n特定のクラブのTシャツではありません。\n\n「海を愛する人たちの、見えないクラブ」のメンバーになれる一枚。\nシンプルなデザインに込めたのは、そのメッセージです。`,
+      `【3/3】誰に着てほしいか。\n\n海が好きな人。船が好きな人。自由な生き方をしている人。\n万博船に乗ったあの夏を忘れられない人。\n\nすべての{target}の方へ。\nプロフのリンクから→ {link}\n一緒に海の記憶を纏いましょう⛵`,
+    ],
+    th_list: `「ヨットクラブT」でできること:\n\n⛵ 海・船の記憶を毎日纏える\n☀️ 夏スタイルがワンランク上がる\n🎁 海好きな人へのプレゼントに最適\n🌊 万博船コレクションの中で最もクール\n📸 海・港・船のフォトスポットで映える\n🛒 プロフリンクからすぐ購入\n\nプロフから→ {link}`,
+    ig_casual: `ヨットクラブの風を、毎日に。⛵✨\n\n「ヨットクラブT」を着た日は、なぜか気分が上がります。\n\n海が好きな方、船が好きな方、自由が好きな方に届けたい一枚。\n万博船から生まれたマリンスタイルです🙌`,
+    ig_luxury: `海を纏う、という選択。⛵\n\n「ヨットクラブT」は、万博船から生まれたマリンスタイルの一枚。\n\n波の音が聞こえるような、上質な日常を。`,
+    ig_info: `【ヨットクラブT 詳細】📋\n\n✅ 対象: 海好き・船好き・夏スタイル派・万博来場者\n✅ 用途: 普段使い・マリンレジャー・旅行・プレゼント\n✅ 購入: プロフのリンクから → {link}\n\n万博船からインスパイアされた、マリンスタイルの一枚⛵`,
+    ig_engage: `海派？山派？どっちですか？⛵🏔️\n\nコメントで教えてください👇\n\n「ヨットクラブT」\n万博船から生まれた、海派のための一枚。`,
+  },
+
+  'べニートT': {
+    x: [
+      `べニートシリーズ、「{design}」が登場。🎨\n\n万博船コレクションのキャラクターライン。全5種のどれを選ぶ？\n{target}の方、コンプリートを目指して→ {link}`,
+      `キャラクターTって、こんなにクールになれるんだ。👕\n\n「{design}」\n万博船から生まれたべニートシリーズ。\n{target}の方、あなたはどのべニートが好き？\nプロフから→ {link}`,
+      `コレクターの方、見てください。🔥\n\n「{design}」は全5種べニートシリーズのうちの1枚。\n集めるほど楽しくなる万博船コレクションです。\n{target}向け→ {link}`,
+      `子どもも大人も笑顔になるTシャツがあります。😊\n\n「{design}」\nべニートの愛くるしいキャラクターを日常に。\n{target}の方へのプレゼントにも喜ばれます🎁\n→ {link}`,
+      `万博船×べニート×{target}、この組み合わせ最強です。⛵🎨\n\n「{design}」限定コレクションの1枚。\n迷ったら今すぐ→ {link}`,
+      `「好きなものを着る」——それがおしゃれの原点。👕\n\nべニートが好きな{target}へ。\n「{design}」万博船コレクション。\n→ {link}`,
+      `大阪万博の記念に、べニートを連れて帰りませんか。🎨\n\n「{design}」\n{target}の方へのプレゼントにも最適。\nプロフリンクから→ {link}`,
+      `シリーズ全5種、集めたくなるデザインです。🏆\n\n今日は「{design}」\n{target}の方、ぜひプロフから→ {link}`,
+    ],
+    th_single: `「{design}」について話します。🎨\n\n万博船から生まれたべニートシリーズ、全5種のうちの1枚です。\n\nキャラクターTシャツって子ども向けじゃないの？——そう思っていた時期が私にもありました。\n\nでも「{design}」を着た瞬間、「これはアリだ」と確信しました。\nシンプルな服に差し込まれたべニートの存在感。これは大人のためのキャラクターTです。\n\n{target}の方、プロフから→ {link}`,
+    th_thread: [
+      `「{design}」について話します。🎨\n\n【1/3】べニートシリーズとは何か。\n\n万博船から生まれた、全5種のキャラクターコレクション。\n「べニート」は万博船が生んだオリジナルキャラクター。\nそれぞれ異なるデザインで、集めるほど楽しくなる仕掛けです。`,
+      `【2/3】なぜキャラクターTなのか。\n\n記念品に「かわいさ」があると、それ自体が会話になります。\n\n「そのTシャツ何？」「べニートっていうキャラで…」\nこの会話が、万博の記憶を広げていく。\n\nモノが物語を運ぶ——それがべニートTの本質です。`,
+      `【3/3】今日は「{design}」をピックアップ。\n\n全5種のシリーズ、どれから始めますか？\n\n{target}の方、コンプリートを目指してみてください。\nプロフのリンクから→ {link}\n一緒にべニートを集めましょう🎨`,
+    ],
+    th_list: `「{design}」でできること:\n\n🎨 べニートキャラを日常に纏える\n👕 大人向けのキャラクターTとして映える\n🎁 子どもへのプレゼントに喜ばれる\n🏆 全5種コンプリートを目指せる\n📸 万博フォトスポットで目立てる\n🛒 プロフリンクからすぐ購入\n\nプロフから→ {link}`,
+    ig_casual: `べニートと一緒に、毎日を楽しく。🎨✨\n\n「{design}」を着た日は、気分が上がります。\n\n万博船から生まれた全5種のキャラクターシリーズ。\nあなたはどのべニートを選ぶ？🙌`,
+    ig_luxury: `大人のキャラクターT、という新しい選択。🎨\n\n「{design}」は、万博船から生まれたべニートシリーズの一枚。\n\n愛くるしさの中に宿る、ストーリー。`,
+    ig_info: `【{design} 詳細】📋\n\n✅ シリーズ: べニートコレクション（全5種）\n✅ 対象: キャラクター好き・万博来場者・コレクター\n✅ 用途: 普段使い・プレゼント・コンプリート収集\n✅ 購入: プロフのリンクから → {link}\n\n集めるほど楽しくなる、万博船のキャラクターシリーズ🎨`,
+    ig_engage: `べニートシリーズ①〜⑤、あなたはどれが好きですか？🎨\n\nコメントで教えてください👇\n\n「{design}」万博船コレクション。\nお気に入りのべニートを見つけてください！`,
+  },
+};
+
+// デザイン名からテンプレートキーを解決（べニートT①〜⑤ → 'べニートT'）
+function resolveDesignKey(name) {
+  if (!name) return null;
+  if (tshirtDesignTemplates[name]) return name;
+  for (const key of Object.keys(tshirtDesignTemplates)) {
+    if (name.startsWith(key)) return key;
+  }
+  return null;
+}
+
+// CSVパース（シンプル実装）
+function parseTsCSV(text) {
+  const lines = text.trim().split('\n').slice(1); // ヘッダー除去
+  return lines.map(line => {
+    const cols = line.split(',').map(c => c.trim().replace(/^"|"$/g, ''));
+    return { no: cols[0], date: cols[1], person: cols[2], product: cols[3], link: cols[4] || '' };
+  }).filter(r => r.date);
+}
+
+// 今日の行を特定
+function findTodayRow(rows) {
+  const now = new Date();
+  const m = now.getMonth() + 1;
+  const d = now.getDate();
+  const targets = [`${m}/${d}`, `${m}月${d}日`];
+  return rows.find(r => targets.some(t => r.date.includes(t))) || null;
+}
+
+// スプレッドシートからスケジュール取得
+async function fetchTsSchedule(page) {
+  const nameEl = document.getElementById(`ts-name-${page}`);
+  const linkEl = document.getElementById(`ts-link-${page}`);
+  const dispEl = document.getElementById(`ts-display-${page}`);
+  dispEl.textContent = '取得中...';
+  try {
+    const res = await fetch(TS_SHEET_CSV);
+    if (!res.ok) throw new Error('fetch failed');
+    const text = await res.text();
+    const rows = parseTsCSV(text);
+    const today = findTodayRow(rows);
+    if (today && today.product) {
+      tsCurrentDesign = { name: today.product, link: today.link || '' };
+      nameEl.value = today.product;
+      linkEl.value = today.link || '';
+      const linkBadge = today.link
+        ? `<span class="ts-link-ok">🔗 購入URL あり</span>`
+        : `<span class="ts-link-none">⚠️ 購入URL 未設定</span>`;
+      dispEl.innerHTML = `<div class="ts-design-name">${today.product}</div>${linkBadge}`;
+    } else {
+      dispEl.textContent = '今日の登録なし — 手動で入力してください';
+    }
+    // 他ページにも同期
+    ['x','th','ig'].forEach(p => {
+      if (p === page) return;
+      const n = document.getElementById(`ts-name-${p}`);
+      const l = document.getElementById(`ts-link-${p}`);
+      const dsp = document.getElementById(`ts-display-${p}`);
+      if (n) n.value = nameEl.value;
+      if (l) l.value = linkEl.value;
+      if (dsp) dsp.innerHTML = dispEl.innerHTML;
+    });
+  } catch (e) {
+    dispEl.innerHTML = `<span style="color:var(--yellow);font-size:.75rem">⚠️ 自動取得に失敗。手動でデザイン名を入力してください。<br><small>（スプレッドシートの共有設定を「リンクを知っている全員が閲覧可」にしてください）</small></span>`;
+  }
+}
+
+// 手動入力時に tsCurrentDesign を更新
+function onTsManualInput(page) {
+  const name = document.getElementById(`ts-name-${page}`).value.trim();
+  const link = document.getElementById(`ts-link-${page}`).value.trim();
+  tsCurrentDesign = { name, link };
+}
+
+// ジャンル切替ハンドラー（X）
+function onXGenreChange() {
+  const genre = document.getElementById('x-genre').value;
+  const card = document.getElementById('ts-card-x');
+  if (genre === '184型Tシャツ') {
+    card.style.display = 'block';
+    fetchTsSchedule('x');
+  } else {
+    card.style.display = 'none';
+    tsCurrentDesign = { name: '', link: '' };
+  }
+}
+
+// ジャンル切替ハンドラー（Threads）
+function onThGenreChange() {
+  const genre = document.getElementById('th-genre').value;
+  const card = document.getElementById('ts-card-th');
+  if (genre === '184型Tシャツ') {
+    card.style.display = 'block';
+    fetchTsSchedule('th');
+  } else {
+    card.style.display = 'none';
+    tsCurrentDesign = { name: '', link: '' };
+  }
+}
+
+// Instagram側はigInitから呼ばれる（既存 igInit を後でフック）
+function onIgGenreChange() {
+  const genre = document.getElementById('ig-genre').value;
+  const card = document.getElementById('ts-card-ig');
+  if (genre === '184型Tシャツ') {
+    card.style.display = 'block';
+    fetchTsSchedule('ig');
+  } else {
+    card.style.display = 'none';
+    tsCurrentDesign = { name: '', link: '' };
+  }
+}
+
+// {design} と {link} を置換するユーティリティ
+function applyTsVars(text, name, link) {
+  return text
+    .replace(/\{design\}/g, name || '184型Tシャツ')
+    .replace(/\{link\}/g, link || 'プロフのリンクから')
+    .replace(/\{kw\}/g, name || '184型Tシャツ');
+}
+
+// ══ Instagram投稿文生成 ══
+const igHashtagPool = {
+  '184型Tシャツ':['#大阪万博','#大阪万博2025','#万博グッズ','#大阪土産','#184型','#Tシャツ','#万博船','#OsakaExpo','#大阪','#おしゃれ','#コーデ','#シンプルコーデ','#ユニセックス','#白黒コーデ','#プチプラコーデ','#記念グッズ','#日本土産','#japansouvenirs','#ootd','#fashion','#osaka','#expo2025','#tshirt','#instafashion','#dailyoutfit','#大阪観光','#インバウンド','#万博記念','#船旅','#OsakaJapan'],
+  'スイバー（水上タクシー）':['#スイバー','#水上タクシー','#大阪観光','#大阪万博','#水上移動','#大阪湾','#船旅','#観光','#MaaS','#大阪','#osaka','#japan','#watertaxi','#cruise','#osakatrip','#旅行','#旅行好き','#国内旅行','#インバウンド','#観光スポット','#絶景','#体験型観光','#大阪グルメ','#週末旅','#カップル旅行','#ファミリー旅行','#船','#海','#大阪港','#万博2025'],
+  'ドローンショー':['#ドローンショー','#ドローン','#夜景','#大阪万博','#エンタメ','#光のショー','#絶景','#体験型','#drone','#droneshow','#dronephotography','#osaka','#japan','#nightview','#spectacular','#lightshow','#大阪夜景','#インスタ映え','#映えスポット','#写真好き','#カメラ好き','#フォトスポット','#旅行好き','#観光','#夜のお出かけ','#イベント','#万博2025','#dronelife','#aerial','#amazing'],
+  '旅・観光':['#大阪観光','#大阪旅行','#大阪万博','#旅行','#旅行好き','#国内旅行','#一人旅','#カップル旅行','#旅行記録','#osaka','#japan','#travel','#instatravel','#travelgram','#japantravel','#旅スタグラム','#旅のある生活','#旅好き','#週末旅行','#観光地','#観光スポット','#絶景','#旅行写真','#たびすた','#旅行vlog','#osakatrip','#visitjapan','#japantrip','#大阪グルメ','#インバウンド'],
+  '副業・マネタイズ':['#副業','#マネタイズ','#在宅ワーク','#フリーランス','#副業初心者','#副収入','#お金の勉強','#稼ぐ','#ビジネス','#起業','#SNSマーケティング','#SNS運用','#ブログ','#アフィリエイト','#投資','#資産形成','#自由な働き方','#リモートワーク','#副業サラリーマン','#主婦副業','#学生副業','#時間自由','#収入UP','#マネーリテラシー','#サイドハッスル','#スキルアップ','#ノマドワーカー','#副業月収','#マインドセット','#成功法則'],
+  'ノアの方舟プロジェクト':['#ノアの方舟','#プロジェクト','#副業','#大阪万博','#ビジネス','#マネタイズ','#コミュニティ','#稼ぐ','#チーム','#仲間募集','#起業','#副業初心者','#SNSビジネス','#オンラインビジネス','#在宅副業','#副収入','#夢を叶える','#行動力','#挑戦','#成長','#マインドセット','#自由な生き方','#チャレンジ','#SNS集客','#info','#アフィリ','#紹介ビジネス','#副業サラリーマン','#主婦副業','#在宅ワーク'],
+};
+
+const igTemplates = {
+  '184型Tシャツ': {
+    feed: {
+      casual: `万博船に乗ったあの日が、まだ終わっていない気がする。⛵✨\n\n「184型Tシャツ」を手に入れてから、毎朝クローゼットを開けるのが楽しくなりました。\n\n着るたびに大阪万博の記憶が蘇る、シンプルで上品な一枚。\n普段使いはもちろん、旅先でも映えます📸\n\n万博来場者・大阪府民・旅行好きの方に\nぜひ着てほしいTシャツです🙌`,
+      luxury: `まとう記憶、という概念を知っていますか。👕\n\n「184型Tシャツ」は、大阪万博・万博船という歴史的な体験を日常に溶け込ませる一枚。\n\nシンプルの中に宿る、あの夏の物語。\n上質な日常を纏う方へ。`,
+      info: `【184型Tシャツ 詳細】📋\n\n✅ 対象: 万博船乗船者・大阪府民・インバウンド\n✅ 用途: 普段使い・記念・土産・プレゼント\n✅ 購入: プロフのリンクから\n\n万博船をモチーフにした唯一無二のデザイン。\n「それどこで買ったの？」と必ず聞かれる一枚です🙋`,
+      engage: `あなたの「万博の記念品」は何ですか？🤔\n\n写真？チケット？…それとも毎日着られるTシャツ？\n\n「184型Tシャツ」\n\n万博船に乗った思い出を、クローゼットに残しませんか。\nコメントで教えてください👇\nあなたの万博一番の思い出は何でしたか？`,
+    },
+    reel: {
+      casual: `この夏の大阪、見てください🎬⛵\n\n万博船に乗ったあの感動をTシャツにしました。\n「184型Tシャツ」\n\n着るたびにあの日が蘇ります✨`,
+      luxury: `2025年大阪の記憶を、纏う。👕\n\n「184型Tシャツ」\nシンプルの中に宿る、万博船の物語。`,
+      info: `【動画で見る】184型Tシャツ📹\n\n万博船乗船者・大阪府民・インバウンドに大人気🙌\nプロフのリンクから購入できます`,
+      engage: `リール見てくれてありがとう🙏\nあなたは白派？黒派？コメントで教えて！⬜⬛\n\n「184型Tシャツ」`,
+    },
+    story: {
+      casual: `⛵ 184型Tシャツ、知ってる？\n万博の記念にどうぞ🎁`,
+      luxury: `着る記念品。\n「184型Tシャツ」`,
+      info: `184型Tシャツ\n万博船モチーフの一枚\nプロフリンクから購入`,
+      engage: `白 or 黒、どっちが好き？⬜⬛\nコメントして！`,
+    },
+  },
+};
+
+const igDefaultTemplate = (genre, type, tone) => {
+  const hooks = {
+    casual: `「${genre}」の魅力、伝わりますか？✨`,
+    luxury: `本物を知る人が選ぶ、${genre}の世界。`,
+    info: `【${genre}について】詳しくまとめました📋`,
+    engage: `${genre}について、あなたはどう思いますか？🤔`,
+  };
+  return `${hooks[tone]||hooks.casual}\n\n${genre}の最新情報をお届けします。\nぜひフォローして最新情報をチェックしてください📲`;
+};
+
+let igSelectedTags = new Set();
+let igCurrentCaption = '';
+
+function igInit(){
+  const genre = document.getElementById('ig-genre').value;
+  const pool = igHashtagPool[genre] || igHashtagPool['184型Tシャツ'];
+  igSelectedTags = new Set(pool.slice(0, 30));
+  renderIgTagPool(pool);
+  // Tシャツスケジュールカードの表示制御
+  onIgGenreChange();
+}
+
+function renderIgTagPool(pool){
+  document.getElementById('ig-tag-pool').innerHTML = pool.map(tag =>
+    `<span class="ig-tag ${igSelectedTags.has(tag)?'selected':''}" onclick="igToggleTag('${tag}',this)">${tag}</span>`
+  ).join('');
+}
+
+function igToggleTag(tag, el){
+  if(igSelectedTags.has(tag)){igSelectedTags.delete(tag);el.classList.remove('selected');}
+  else{igSelectedTags.add(tag);el.classList.add('selected');}
+}
+
+function igAddCustomTag(){
+  const inp = document.getElementById('ig-custom-tag');
+  let tag = inp.value.trim();
+  if(!tag) return;
+  if(!tag.startsWith('#')) tag = '#'+tag;
+  igSelectedTags.add(tag);
+  const pool = document.getElementById('ig-tag-pool');
+  const span = document.createElement('span');
+  span.className = 'ig-tag selected';
+  span.textContent = tag;
+  span.onclick = function(){ igToggleTag(tag, this); };
+  pool.appendChild(span);
+  inp.value = '';
+  toast('ハッシュタグを追加しました！');
+}
+
+function igGenerate(){
+  const genre = document.getElementById('ig-genre').value;
+  const type = document.getElementById('ig-type').value;
+  const tone = document.getElementById('ig-tone').value;
+  const count = parseInt(document.getElementById('ig-hashtag-count').value);
+  const extra = document.getElementById('ig-extra-kw').value.trim();
+  let caption = '';
+
+  // 184型Tシャツ×デザイン専用テンプレート
+  if(genre==='184型Tシャツ' && tsCurrentDesign.name){
+    const key=resolveDesignKey(tsCurrentDesign.name);
+    const dtpl=key&&tshirtDesignTemplates[key];
+    if(dtpl){
+      const toneKey = `ig_${tone.split('（')[0].trim()}`; // 'casual','luxury','info','engage'
+      // toneの値("カジュアル"など)から対応キーを解決
+      const toneMap={
+        'カジュアル（親しみやすい）':'ig_casual','上質・こだわり系':'ig_luxury',
+        '情報提供型':'ig_info','エンゲージ重視（問いかけ）':'ig_engage',
+      };
+      const igKey=toneMap[tone]||'ig_casual';
+      if(dtpl[igKey]){
+        caption=applyTsVars(dtpl[igKey],tsCurrentDesign.name,tsCurrentDesign.link);
+      }
+    }
+  }
+
+  if(!caption){
+    if(igTemplates[genre]&&igTemplates[genre][type]&&igTemplates[genre][type][tone]){
+      caption = igTemplates[genre][type][tone];
+    } else {
+      caption = igDefaultTemplate(genre, type, tone);
+    }
+  }
+  if(extra) caption += `\n\n${extra}`;
+  const tagArr = Array.from(igSelectedTags).slice(0, count);
+  const tagStr = tagArr.join(' ');
+  caption += '\n\n.\n.\n.\n' + tagStr;
+  igCurrentCaption = caption;
+  document.getElementById('ig-caption-out').textContent = caption;
+  document.getElementById('ig-output-card').style.display = 'block';
+  toast('Instagram投稿文を生成しました！');
+}
+
+function igCopy(){
+  if(!igCurrentCaption){toast('先に生成してください','var(--yellow)');return;}
+  navigator.clipboard.writeText(igCurrentCaption).then(()=>toast('コピーしました！'));
+}
+
+function igSaveToHistory(){
+  if(!igCurrentCaption){toast('先に生成してください','var(--yellow)');return;}
+  const hist = JSON.parse(localStorage.getItem('igHistory')||'[]');
+  hist.unshift({text:igCurrentCaption, date:new Date().toLocaleDateString('ja-JP'), id:Date.now()});
+  if(hist.length>30) hist.pop();
+  localStorage.setItem('igHistory', JSON.stringify(hist));
+  toast('履歴に保存しました！');
+}
+
+// ══ 週間スケジュール一括生成 ══
+let wsSchedule = [];
+
+function wsInit(){
+  const today = new Date();
+  document.getElementById('ws-start-date').valueAsDate = today;
+}
+
+function wsGenerate(){
+  const startDate = new Date(document.getElementById('ws-start-date').value);
+  if(isNaN(startDate)){toast('開始日を選択してください','var(--yellow)');return;}
+  const genre = document.getElementById('ws-genre').value;
+  const perDay = parseInt(document.getElementById('ws-posts-per-day').value);
+  const useX = document.getElementById('ws-plat-x').checked;
+  const useTh = document.getElementById('ws-plat-th').checked;
+  if(!useX&&!useTh){toast('プラットフォームを選択してください','var(--yellow)');return;}
+  const times = [];
+  if(document.getElementById('ws-time-morning').checked) times.push('07:00');
+  if(document.getElementById('ws-time-noon').checked) times.push('12:00');
+  if(document.getElementById('ws-time-evening').checked) times.push('19:00');
+  if(document.getElementById('ws-time-night').checked) times.push('22:00');
+  if(times.length===0){toast('投稿時間帯を選択してください','var(--yellow)');return;}
+  const dayNames=['日','月','火','水','木','金','土'];
+  const templates = buzzTemplates[genre] || buzzTemplates[Object.keys(buzzTemplates)[0]];
+  wsSchedule = [];
+  let tmplIdx = 0;
+  const platforms = [];
+  if(useX) platforms.push('X');
+  if(useTh) platforms.push('Threads');
+  let html = '';
+  for(let d=0;d<7;d++){
+    const date = new Date(startDate);
+    date.setDate(startDate.getDate()+d);
+    const dow = dayNames[date.getDay()];
+    const dateStr = `${date.getMonth()+1}/${date.getDate()}(${dow})`;
+    const dateISO = date.toISOString().split('T')[0];
+    let dayHtml = `<div class="ws-day-row"><div class="ws-day-label">📅 ${dateStr}</div>`;
+    const usedTimes = times.slice(0,perDay);
+    usedTimes.forEach(time => {
+      platforms.forEach(plat => {
+        const tmpl = templates[tmplIdx % templates.length];
+        const text = (typeof tmpl === 'string' ? tmpl : tmpl[0]).replace(/\{kw\}/g,genre).replace(/\{target\}/g,'フォロワー');
+        tmplIdx++;
+        const dt = `${dateISO}T${time}`;
+        wsSchedule.push({platform:plat, text, dt, id:Date.now()+Math.random()});
+        const platCls = plat==='X'?'badge-blue':'badge-purple';
+        dayHtml += `<div class="ws-slot"><span class="ws-slot-time">⏰ ${time}</span><span class="badge ${platCls}" style="font-size:.65rem">${plat==='X'?'𝕏 X':'⊕ Threads'}</span><span class="ws-slot-text">${text.substring(0,40)}…</span></div>`;
+      });
+    });
+    dayHtml += '</div>';
+    html += dayHtml;
+  }
+  document.getElementById('ws-result-list').innerHTML = html;
+  document.getElementById('ws-count-badge').textContent = wsSchedule.length+'件';
+  document.getElementById('ws-result-card').style.display = 'block';
+  document.getElementById('ws-preview').innerHTML = `<span style="color:var(--green);font-weight:700">✅ ${wsSchedule.length}件のスケジュールを生成しました</span>`;
+  toast(`${wsSchedule.length}件のスケジュールを生成しました！`);
+}
+
+function wsCommitAll(){
+  if(!wsSchedule.length){toast('先にスケジュールを生成してください','var(--yellow)');return;}
+  wsSchedule.forEach(item=>{
+    if(item.platform==='X'){
+      xReservedPosts.push({text:item.text, dt:item.dt, id:item.id});
+    } else if(item.platform==='Threads'){
+      thReserved.push({text:item.text, dt:item.dt, id:item.id});
+    }
+  });
+  localStorage.setItem('xReserved', JSON.stringify(xReservedPosts));
+  localStorage.setItem('thReserved', JSON.stringify(thReserved));
+  renderReserved();
+  renderCalendar();
+  renderThReserved();
+  toast(`${wsSchedule.length}件を予約に追加しました！`);
+  wsSchedule = [];
+  document.getElementById('ws-result-card').style.display='none';
+  document.getElementById('ws-preview').innerHTML='<span style="color:var(--green);font-weight:700">✅ 予約に追加完了！</span>';
+}
+
+// ══ パフォーマンス記録 ══
+let perfData = JSON.parse(localStorage.getItem('perfData')||'[]');
+let perfChart2 = null;
+let perfFilterMode = 'all';
+
+function perfInit(){
+  document.getElementById('perf-date').valueAsDate = new Date();
+  updatePerfStats();
+  renderPerfRanking();
+  initPerfChart();
+  const sel = document.getElementById('perf-post-sel');
+  if(sel){
+    const posts = xReservedPosts || [];
+    sel.innerHTML = '<option value="">── 予約・保存済み投稿から選択 ──</option>' +
+      posts.map((p,i) => {
+        const dt = new Date(p.dt).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+        return `<option value="${i}">[${dt}] ${p.text.substring(0,30)}…</option>`;
+      }).join('');
+  }
+}
+
+function loadPerfFromPost(idx){
+  if(idx === '') return;
+  const post = (xReservedPosts || [])[parseInt(idx)];
+  if(!post) return;
+  document.getElementById('perf-text').value = post.text;
+  document.getElementById('perf-date').value = post.dt ? post.dt.substring(0,10) : new Date().toISOString().substring(0,10);
+  document.getElementById('perf-platform').value = 'X';
+}
+
+function perfAdd(){
+  const platform = document.getElementById('perf-platform').value;
+  const date = document.getElementById('perf-date').value;
+  const text = document.getElementById('perf-text').value.trim();
+  const likes = parseInt(document.getElementById('perf-likes').value)||0;
+  const rt = parseInt(document.getElementById('perf-rt').value)||0;
+  const comments = parseInt(document.getElementById('perf-comments').value)||0;
+  const reach = parseInt(document.getElementById('perf-reach').value)||0;
+  if(!date){toast('日付を入力してください','var(--yellow)');return;}
+  perfData.push({platform, date, text, likes, rt, comments, reach, eng:likes+rt+comments, id:Date.now()});
+  perfData.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  localStorage.setItem('perfData', JSON.stringify(perfData));
+  ['perf-text','perf-likes','perf-rt','perf-comments','perf-reach'].forEach(id=>document.getElementById(id).value='');
+  updatePerfStats();
+  renderPerfRanking();
+  initPerfChart();
+  toast('記録を追加しました！');
+}
+
+function updatePerfStats(){
+  const filtered = perfFilterMode==='all' ? perfData : perfData.filter(p=>p.platform===perfFilterMode);
+  document.getElementById('perf-total').textContent = filtered.length;
+  const avgLikes = filtered.length ? Math.round(filtered.reduce((s,p)=>s+p.likes,0)/filtered.length) : 0;
+  document.getElementById('perf-avg-likes').textContent = avgLikes;
+  const bestEng = filtered.length ? Math.max(...filtered.map(p=>p.eng)) : 0;
+  document.getElementById('perf-best-eng').textContent = bestEng;
+  const platMap = {};
+  filtered.forEach(p=>{platMap[p.platform]=(platMap[p.platform]||0)+p.eng;});
+  const bestPlat = Object.keys(platMap).sort((a,b)=>platMap[b]-platMap[a])[0]||'—';
+  document.getElementById('perf-best-plat').textContent = bestPlat==='X'?'𝕏 X':bestPlat==='Threads'?'Threads':bestPlat==='Instagram'?'📸 IG':bestPlat;
+}
+
+function renderPerfRanking(){
+  const el = document.getElementById('perf-ranking-list');
+  const filtered = (perfFilterMode==='all' ? [...perfData] : perfData.filter(p=>p.platform===perfFilterMode))
+    .sort((a,b)=>b.eng-a.eng);
+  if(!filtered.length){el.innerHTML='<div style="color:var(--muted);font-size:.78rem;text-align:center;padding:24px">まだ記録がありません</div>';return;}
+  el.innerHTML = filtered.map((p,i)=>{
+    const platCls = p.platform==='X'?'perf-plat-x':p.platform==='Threads'?'perf-plat-th':'perf-plat-ig';
+    const platLabel = p.platform==='X'?'𝕏 X':p.platform==='Threads'?'Threads':'📸 IG';
+    const num = i===0?'🥇':i===1?'🥈':i===2?'🥉':`${i+1}`;
+    return `<div class="perf-row">
+      <span class="perf-rank-num">${num}</span>
+      <span class="perf-plat-badge ${platCls}">${platLabel}</span>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:.75rem;color:var(--muted);margin-bottom:2px">${p.date}</div>
+        <div style="font-size:.78rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${p.text||'(テキストなし)'}</div>
+      </div>
+      <div style="text-align:right;min-width:130px">
+        <div style="font-size:.72rem;color:var(--muted)">❤️${p.likes} 🔁${p.rt} 💬${p.comments}</div>
+        <div style="font-size:.85rem;font-weight:700;color:var(--accent)">ENG ${p.eng}</div>
+      </div>
+      <button class="btn btn-danger" onclick="perfDelete(${p.id})">削除</button>
+    </div>`;
+  }).join('');
+}
+
+function perfDelete(id){
+  perfData = perfData.filter(p=>p.id!==id);
+  localStorage.setItem('perfData', JSON.stringify(perfData));
+  updatePerfStats(); renderPerfRanking(); initPerfChart();
+  toast('削除しました');
+}
+
+function perfFilter(mode, el){
+  perfFilterMode = mode;
+  document.querySelectorAll('#page-performance .btn-ghost').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  updatePerfStats(); renderPerfRanking(); initPerfChart();
+}
+
+function initPerfChart(){
+  const ctx = document.getElementById('perf-chart').getContext('2d');
+  if(perfChart2){perfChart2.destroy();}
+  const sorted = [...perfData].sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(-14);
+  perfChart2 = new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels: sorted.map(p=>p.date.slice(5)+' '+p.platform[0]),
+      datasets:[
+        {label:'いいね',data:sorted.map(p=>p.likes),backgroundColor:'rgba(248,113,113,.7)'},
+        {label:'RT/シェア',data:sorted.map(p=>p.rt),backgroundColor:'rgba(79,142,247,.7)'},
+        {label:'コメント',data:sorted.map(p=>p.comments),backgroundColor:'rgba(52,211,153,.7)'},
+      ]
+    },
+    options:{responsive:true,plugins:{legend:{labels:{color:'#8892a4',font:{size:10}}}},scales:{x:{ticks:{color:'#8892a4',font:{size:9}}},y:{ticks:{color:'#8892a4',font:{size:9}}}}}
+  });
+}
+
+// ══ DM営業文 ══
+let dmSentList = JSON.parse(localStorage.getItem('dmSent')||'[]');
+let dmPatterns = ['','',''];
+
+const dmTemplates = {
+  collab: [
+    (u,p,o) => `${u}さん、はじめまして。\n${o}を制作・販売しております清水と申します。\n\n${u}さんの投稿を拝見し、世界観がとてもブランドのコンセプトと合致していると感じ、ご連絡しました。\n\nよろしければ一度、コラボやお写真撮影についてご相談できますでしょうか？\nご検討のほどよろしくお願いいたします🙏`,
+    (u,p,o) => `${u}さん、こんにちは！✨\n${o}を作っているものです🎽\n\n${u}さんの雰囲気がすごく好きで…もしよければ着用コラボとかどうですか？\nプレゼントしますので、もし気が向いたらぜひ😊\nお気軽にご返信ください！`,
+    (u,p,o) => `${u}さん、突然すみません。\n${o}、ぜひ${u}さんに着てほしくてDMしました。\n\n正直に言います——${u}さんのアカウントを見て「この人しかいない」と思いました。\n\n着用モデルとして一緒にやりませんか？\n絶対後悔させません💪`,
+  ],
+  buyer: [
+    (u,p,o) => `${u}様、はじめまして。\n${o}を展開しているブランドの清水と申します。\n\n貴店のセレクトに非常に興味を持ちご連絡いたしました。\n卸・仕入れのご相談が可能でしたら、ぜひ一度お話しできますと幸いです。\nご検討のほど、よろしくお願いいたします。`,
+    (u,p,o) => `${u}さん、こんにちは！\n${o}を展開しているブランドです🎽\n\nお店の雰囲気が素敵で、ぜひ取り扱っていただけないかなと思いDMしました。\n卸価格でご提供できるので、もし興味あればお気軽にご連絡ください😊`,
+    (u,p,o) => `${u}さん、単刀直入に言います。\n${o}、いま問い合わせが急増していて売り切れ続出です。\n\n先行仕入れの枠があと少しだけあります。\nご興味あれば今すぐご連絡を📦`,
+  ],
+  fan: [
+    (u,p,o) => `${u}さん、はじめまして。\n${o}を制作・販売しているブランドの清水と申します。\n\n${u}さんのセンスがとても素晴らしく、ぜひ一度商品をご覧いただきたいと思いご連絡しました。\nよろしければプロフィールのリンクよりご確認ください🙏`,
+    (u,p,o) => `${u}さん、こんにちは！\n${u}さんの投稿いつも楽しく見ています😊\n\n実は${o}を作っていて、${u}さんにぴったりかなと思いDMしました！\nよかったらプロフから見てみてください🎽`,
+    (u,p,o) => `${u}さん、見てください——\n${o}、Xで話題になっています。\n\n早い人はもう手に入れています。\n気になる方はプロフのリンクから今すぐチェック🔥`,
+  ],
+  custom: [
+    (u,p,o) => `${u}さん、はじめまして。\n${p}という状況をお見受けし、ご連絡いたしました。\n${o}についてご興味いただけますでしょうか。\nお気軽にご返信ください🙏`,
+    (u,p,o) => `${u}さん、こんにちは！✨\n${p}っていうの、すごくわかります…！\n\n実は${o}で解決している方が続出していて😊\nよかったら詳しくお話しませんか？`,
+    (u,p,o) => `この人は本物だ、と思いDMしました。\n${u}さん、${p}という状況から抜け出せるかもしれません。\n\n${o}、興味ありませんか？\n枠に限りがあるので気になったら今すぐ返信を💥`,
+  ],
+};
+
+function onDmGenreChange(){
+  const genre = document.getElementById('dm-genre').value;
+  const offerEl = document.getElementById('dm-offer');
+  const placeholders = {
+    collab: '例：184型Tシャツ（コラボ・着用依頼）',
+    buyer: '例：184型Tシャツ（卸・仕入れ提案）',
+    fan: '例：184型Tシャツ（ブランド紹介）',
+    custom: '例：ノアの方舟プロジェクトへの参加・副業コンサル',
+  };
+  if(offerEl) offerEl.placeholder = placeholders[genre] || '';
+}
+
+function generateDM(){
+  const genre = document.getElementById('dm-genre').value;
+  const username = document.getElementById('dm-username').value.trim() || '@ユーザー';
+  const profile = document.getElementById('dm-profile').value.trim() || '（プロフィール未入力）';
+  const offer = document.getElementById('dm-offer').value.trim() || '184型Tシャツ';
+  const tmpl = dmTemplates[genre] || dmTemplates.custom;
+  dmPatterns = tmpl.map(fn => fn(username, profile, offer));
+  document.getElementById('dm-output-card').style.display='';
+  document.querySelectorAll('#dm-output-card .tab').forEach((t,i)=>t.classList.toggle('active',i===0));
+  document.getElementById('dm-tab-0').innerHTML=`<div style="white-space:pre-wrap;font-size:.82rem;line-height:1.7;padding:12px;background:var(--card2);border-radius:var(--radius-sm);margin-top:12px">${dmPatterns[0]}</div><button class="btn btn-sm btn-ghost" style="margin-top:8px" onclick="copyText(dmPatterns[0])">📋 コピー</button>`;
+  document.getElementById('dm-tab-1').innerHTML=`<div style="white-space:pre-wrap;font-size:.82rem;line-height:1.7;padding:12px;background:var(--card2);border-radius:var(--radius-sm);margin-top:12px">${dmPatterns[1]}</div><button class="btn btn-sm btn-ghost" style="margin-top:8px" onclick="copyText(dmPatterns[1])">📋 コピー</button>`;
+  document.getElementById('dm-tab-2').innerHTML=`<div style="white-space:pre-wrap;font-size:.82rem;line-height:1.7;padding:12px;background:var(--card2);border-radius:var(--radius-sm);margin-top:12px">${dmPatterns[2]}</div><button class="btn btn-sm btn-ghost" style="margin-top:8px" onclick="copyText(dmPatterns[2])">📋 コピー</button>`;
+  dmTab(0, document.querySelector('#dm-output-card .tab'));
+}
+
+function dmTab(i, el){
+  document.querySelectorAll('#dm-output-card .tab').forEach(t=>t.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.querySelectorAll('#dm-output-card .tab-pane').forEach((p,j)=>p.style.display=j===i?'':'none');
+}
+
+function addDMSent(){
+  const u = document.getElementById('dm-add-user').value.trim();
+  if(!u) return;
+  dmSentList.push({username:u, date:new Date().toLocaleDateString('ja-JP'), id:Date.now()});
+  localStorage.setItem('dmSent', JSON.stringify(dmSentList));
+  document.getElementById('dm-add-user').value='';
+  renderDMSent();
+}
+
+function renderDMSent(){
+  const el = document.getElementById('dm-sent-list');
+  if(!dmSentList.length){ el.innerHTML='<div style="color:var(--muted);font-size:.78rem;text-align:center;padding:20px">まだ送信記録なし</div>'; return; }
+  el.innerHTML = dmSentList.map((d,i)=>`
+    <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)">
+      <span style="flex:1;font-size:.78rem">${d.username}</span>
+      <span style="font-size:.7rem;color:var(--muted)">${d.date}</span>
+      <button class="btn btn-sm btn-ghost" onclick="deleteDMSent(${i})" style="font-size:.7rem;padding:2px 8px">✕</button>
+    </div>`).join('');
+}
+
+function deleteDMSent(i){
+  dmSentList.splice(i,1);
+  localStorage.setItem('dmSent', JSON.stringify(dmSentList));
+  renderDMSent();
+}
+
 const _origShowPage=showPage;
 showPage=function(id){
   _origShowPage.call(this,id);
   if(id==='comment-tree'){ctInit();if(ctCurrentVideo)ctRenderTree();}
+  if(id==='instagram') igInit();
+  if(id==='weekly-schedule') wsInit();
+  if(id==='performance') perfInit();
+  if(id==='dm-tool') renderDMSent();
   document.getElementById('sidebar').classList.remove('open');
   document.getElementById('sidebar-overlay').classList.remove('open');
 };
